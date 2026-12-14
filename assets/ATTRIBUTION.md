@@ -14,3 +14,4 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Asset                   | Category | Author / Source            | License  | Target Path                     |
 | :---------------------- | :------- | :------------------------- | :------- | :------------------------------ |
 | OpenStreetMap Map Tiles | Map      | OpenStreetMap Contributors | ODbL 1.0 | Runtime tile layer (`apps/web`) |
+| `chai-kulhad.png`       | Sprite   | `@Aditya8369` (Original pixel art, Python/Pillow) | MIT      | `assets/sprites/chai-kulhad.png` |
