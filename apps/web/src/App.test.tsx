@@ -30,4 +30,12 @@ describe('App shell and 5-tab routing', () => {
     expect(renderToStaticMarkup(<App initialPath="/eats" />)).toContain('Campus &amp; Jhalwa Eats');
     expect(renderToStaticMarkup(<App initialPath="/profile" />)).toContain('Explorer Profile');
   });
+
+  it('renders retro theme shell and NES.css components', () => {
+    const html = renderToStaticMarkup(<App initialPath="/explore" />);
+    expect(html).toContain('data-theme="day"');
+    expect(html).toContain('nes-container');
+    expect(html).toContain('nes-btn');
+    expect(html).toContain('NIGHT');
+  });
 });

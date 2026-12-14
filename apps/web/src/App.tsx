@@ -1,6 +1,6 @@
 import { APP_NAME } from '@campusquest/shared';
 import { useEffect, useState } from 'react';
-import Navbar, { type TabId, type UserRole } from './components/Navbar';
+import Navbar, { type TabId, type ThemeMode, type UserRole } from './components/Navbar';
 import AdminPage from './features/admin/AdminPage';
 import EatsPage from './features/eats/EatsPage';
 import ExplorePage from './features/explore/ExplorePage';
@@ -43,6 +43,7 @@ function getBrowserPath(fallback?: string): string {
 
 export default function App({ initialPath, initialRole = 'student' }: AppProps) {
   const [role, setRole] = useState<UserRole>(initialRole);
+  const [themeMode, setThemeMode] = useState<ThemeMode>('day');
   const [pathname, setPathname] = useState<string>(() => getBrowserPath(initialPath));
 
   useEffect(() => {
@@ -96,14 +97,22 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     }
   };
 
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', themeMode);
+    }
+  }, [themeMode]);
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="cq-shell min-h-screen" data-theme={themeMode}>
       <Navbar
         appName={APP_NAME}
         activeTab={activeTab}
         role={role}
+        themeMode={themeMode}
         onNavigate={navigate}
         onRoleChange={handleRoleChange}
+        onToggleTheme={() => setThemeMode((prev) => (prev === 'day' ? 'night' : 'day'))}
       />
 
       <main className="mx-auto max-w-5xl px-4 pt-5 pb-24 sm:px-6 md:pb-10">{renderPage()}</main>
