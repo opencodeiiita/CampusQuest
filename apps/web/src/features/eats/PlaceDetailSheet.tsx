@@ -14,12 +14,31 @@ const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
 export default function PlaceDetailSheet({ place, icon, isOpen, onClose }: PlaceDetailSheetProps) {
   const closeButton = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null;
     closeButton.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+      // Keep Tab inside the sheet while it is open.
+      if (event.key !== 'Tab' || !sheet.current) return;
+      const focusable = sheet.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKeyDown);
     document.body.style.overflow = 'hidden';
@@ -36,6 +55,7 @@ export default function PlaceDetailSheet({ place, icon, isOpen, onClose }: Place
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="eats-sheet-backdrop absolute inset-0" onClick={onClose} aria-hidden="true" />
       <aside
+        ref={sheet}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
