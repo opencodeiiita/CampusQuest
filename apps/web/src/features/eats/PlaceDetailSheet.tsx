@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { getPlacePriceRange, WEEK_DAYS, type Place } from '../../lib/mockPlaces';
 
 interface PlaceDetailSheetProps {
@@ -8,9 +9,46 @@ interface PlaceDetailSheetProps {
 export default function PlaceDetailSheet({ place, onClose }: PlaceDetailSheetProps) {
   const price = getPlacePriceRange(place);
   const sortedHours = [...place.hours].sort((a, b) => a.dayOfWeek - b.dayOfWeek);
+  const dialogRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+    closeButtonRef.current?.focus();
+
+    return () => {
+      previouslyFocused?.focus();
+    };
+  }, []);
+
+  const keepFocusInside = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Tab') return;
+
+    const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+    );
+    if (!focusable?.length) {
+      event.preventDefault();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-end sm:items-stretch" onClick={onClose}>
       <button
         type="button"
         className="absolute inset-0 h-full w-full cursor-default bg-ink/65"
@@ -18,10 +56,12 @@ export default function PlaceDetailSheet({ place, onClose }: PlaceDetailSheetPro
         onClick={onClose}
       />
       <section
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="place-sheet-title"
-        className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-hidden border-l-4 border-pixel bg-surface shadow-2xl"
+        onKeyDown={keepFocusInside}
+        className="relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-xl border-t-4 border-pixel bg-surface shadow-2xl sm:h-full sm:max-h-none sm:max-w-xl sm:rounded-none sm:border-l-4 sm:border-t-0"
         onClick={(event) => event.stopPropagation()}
       >
         <header className="flex items-start justify-between gap-4 border-b-4 border-pixel bg-card p-5 sm:p-6">
@@ -30,7 +70,7 @@ export default function PlaceDetailSheet({ place, onClose }: PlaceDetailSheetPro
             <h2 id="place-sheet-title" className="mt-3 text-base leading-relaxed text-ink sm:text-lg">{place.name}</h2>
             <p className="mt-2 text-sm text-muted">{place.zone}</p>
           </div>
-          <button type="button" className="retro-button shrink-0" onClick={onClose} aria-label="Close details">✕</button>
+          <button ref={closeButtonRef} type="button" className="retro-button shrink-0" onClick={onClose} aria-label="Close details">✕</button>
         </header>
 
         <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 sm:p-6">
