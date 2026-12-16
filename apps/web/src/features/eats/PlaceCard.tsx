@@ -15,6 +15,9 @@ export default function PlaceCard({ place, onSelect }: PlaceCardProps) {
       className="group flex min-w-0 w-full flex-col gap-3 border-2 border-pixel bg-card p-4 text-left shadow-[4px_4px_var(--shadow)] transition-transform hover:-translate-y-1 hover:shadow-[6px_6px_var(--shadow)] focus-visible:outline-4 focus-visible:outline-offset-4"
       aria-label={`View details for ${place.name}`}
     >
+      {place.imageUrl && (
+        <img src={place.imageUrl} alt={place.imageAlt ?? ''} loading="lazy" className="h-40 w-full rounded-sm border-2 border-pixel object-cover" />
+      )}
       <div className="flex items-start justify-between gap-3">
         <span className="badge text-gold-xp">{place.category}</span>
         <span className={`badge ${place.isOpen ? 'text-open-green' : 'text-closed-red'}`}>
