@@ -76,6 +76,9 @@ export default function PlaceDetailSheet({ place, onClose }: PlaceDetailSheetPro
         </header>
 
         <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 sm:p-6">
+          {place.imageUrl && (
+            <img src={place.imageUrl} alt={place.imageAlt ?? ''} className="max-h-56 w-full rounded-sm border-2 border-pixel object-cover" />
+          )}
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className={`badge ${place.isOpen ? 'text-open-green' : 'text-closed-red'}`}>{place.isOpen ? '● Open' : '● Closed'}</span>
