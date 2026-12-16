@@ -87,13 +87,15 @@ export default function PlaceDetailSheet({ place, onClose }: PlaceDetailSheetPro
           <section aria-labelledby="place-hours-heading">
             <h3 id="place-hours-heading" className="section-title !my-0">Opening hours</h3>
             <div className="mt-3 divide-y-2 divide-dashed divide-[var(--shadow)] border-y-2 border-[var(--shadow)]">
-              {sortedHours.map((hour) => (
-                <div key={hour.dayOfWeek} className="flex items-center justify-between gap-3 py-2 text-sm">
-                  <span className="text-ink">{WEEK_DAYS[hour.dayOfWeek]}</span>
-                  <span className="text-right text-muted">{hour.isClosed ? 'Closed' : `${hour.openTime} – ${hour.closeTime}${hour.crossesMidnight ? ' (+1 day)' : ''}`}</span>
-                </div>
-              ))}
-              {sortedHours.length === 0 && <p className="py-3 text-sm text-muted">Hours not available yet.</p>}
+              {mondayFirstDays.map((dayOfWeek) => {
+                const hour = hoursByDay.get(dayOfWeek);
+                return (
+                  <div key={dayOfWeek} className="flex items-center justify-between gap-3 py-2 text-sm">
+                    <span className="text-ink">{WEEK_DAYS[dayOfWeek]}</span>
+                    <span className="text-right text-muted">{!hour ? 'Not listed' : hour.isClosed ? 'Closed' : `${hour.openTime} – ${hour.closeTime}${hour.crossesMidnight ? ' (+1 day)' : ''}`}</span>
+                  </div>
+                );
+              })}
             </div>
           </section>
 
