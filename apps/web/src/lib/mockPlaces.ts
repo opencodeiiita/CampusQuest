@@ -26,6 +26,9 @@ export interface Place {
   latitude: number;
   longitude: number;
   address: string;
+  /** Representative food photo; not a verified photo of the actual venue. */
+  imageUrl?: string;
+  imageAlt?: string;
   avgCostForTwo: number;
   isLateNight: boolean;
   /** Static demo value until live opening hours are connected. */
@@ -59,6 +62,8 @@ export const mockPlaces: Place[] = [
     latitude: 25.4312,
     longitude: 81.7689,
     address: 'Near Boys Hostel 1, IIIT Allahabad, Jhalwa, Prayagraj',
+    imageUrl: 'https://images.unsplash.com/photo-1692273212247-f5efb3fc9b87?auto=format&fit=crop&w=1000&q=80',
+    imageAlt: 'A bowl of steaming masala noodles with vegetables',
     avgCostForTwo: 140,
     isLateNight: true,
     isOpen: true,
@@ -79,6 +84,8 @@ export const mockPlaces: Place[] = [
     latitude: 25.4328,
     longitude: 81.7731,
     address: 'Jhalwa Chauraha, Prayagraj',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Chai_Samosa.jpg',
+    imageAlt: 'Indian chai served with samosas',
     avgCostForTwo: 60,
     isLateNight: false,
     isOpen: true,
