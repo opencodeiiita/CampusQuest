@@ -4,6 +4,7 @@
 @import 'tailwindcss';
 @import 'nes.css/css/nes-core.min.css' layer(nes);
 @import './styles/theme.css';
+@import './styles/retro-states.css';
 
 @layer components {
   .shell {

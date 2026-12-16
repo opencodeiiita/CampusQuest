@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom';
 import cart from '../../../../../assets/sprites/jhalwa-juice-cart.png';
 import cat from '../../../../../assets/sprites/campus-cat.png';
 import RetroCard from '../../components/RetroCard';
+import { EatsEmptyState } from '../../components/ui/EmptyStateCard';
 import { mockPlaces, sampleTimeLabel, type Place } from '../../lib/mockPlaces';
 import PlaceCard from './PlaceCard';
 import PlaceDetailSheet from './PlaceDetailSheet';
@@ -114,19 +115,15 @@ export default function EatsPage() {
           ))}
         </ul>
       ) : (
-        <RetroCard className="text-center">
-          <p className="font-bold">No places match your search.</p>
-          <button
-            type="button"
-            className="mt-2 min-h-11 cursor-pointer underline underline-offset-4"
-            onClick={() => {
-              setQuery('');
-              setCategory('All');
-            }}
-          >
-            Clear search and filters
-          </button>
-        </RetroCard>
+        <EatsEmptyState
+          title="No places match your search."
+          description="Try a different keyword or reset your filters to see every IIITA canteen and Jhalwa spot."
+          actionLabel="Clear search and filters"
+          onAction={() => {
+            setQuery('');
+            setCategory('All');
+          }}
+        />
       )}
       <PlaceDetailSheet ref={sheet} place={selected} />
     </section>
