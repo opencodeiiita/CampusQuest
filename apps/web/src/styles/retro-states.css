@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Retro loading skeletons + empty states (NES.css companion styles)
+   Import once, e.g. in main.tsx:  import "./styles/retro-states.css";
+   Requires NES.css to already be loaded (nes-container, nes-btn).
+   ========================================================================== */
+
+.rs-root {
+  --rs-px: 4px;
+  --rs-ink: #212529;
+  --rs-fill: #d3d3d3;
+  --rs-shine: #ececec;
+  --rs-accent: #f7d51d;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--rs-px); /* room for the 4px pixel borders so nothing overflows */
+}
+
+.rs-root *,
+.rs-root *::before,
+.rs-root *::after {
+  box-sizing: border-box;
+}
+
+.rs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Base primitive: pixel-bordered block with stepped shimmer ---------- */
+
+.rs-block {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  max-width: calc(100% - (var(--rs-px) * 2));
+  margin: var(--rs-px);
+  background: var(--rs-fill);
+  /* NES-style stepped pixel border (no rounded corners) */
+  box-shadow:
+    0 calc(var(--rs-px) * -1) 0 0 var(--rs-ink),
+    0 var(--rs-px) 0 0 var(--rs-ink),
+    calc(var(--rs-px) * -1) 0 0 0 var(--rs-ink),
+    var(--rs-px) 0 0 0 var(--rs-ink);
+}
+
+.rs-block::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  background: var(--rs-shine);
+  transform: translateX(-100%);
+  animation: rs-sweep 1.4s steps(7, end) infinite;
+}
+
+@keyframes rs-sweep {
+  to {
+    transform: translateX(430%);
+  }
+}
+
+.rs-line {
+  height: 16px;
+  width: 100%;
+}
+.rs-pill {
+  height: 24px;
+  width: 88px;
+}
+.rs-avatar {
+  height: 64px;
+  width: 64px;
+}
+.rs-box {
+  height: 96px;
+  width: 100%;
+}
+
+/* ---- Text that blinks in 8-bit steps ------------------------------------ */
+
+.rs-loading-text {
+  margin: 0;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--rs-ink);
+}
+
+.rs-blink {
+  animation: rs-blink 1s steps(2, start) infinite;
+}
+
+@keyframes rs-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---- Layout helpers ------------------------------------------------------ */
+
+.rs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.rs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rs-grow {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.rs-card.nes-container {
+  margin: 0;
+  padding: 1rem;
+  min-width: 0;
+  background: #fff;
+}
+
+/* ---- Map preset ---------------------------------------------------------- */
+
+.rs-map-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - (var(--rs-px) * 2));
+  height: min(50vh, 420px);
+  min-height: 220px;
+}
+
+.rs-map-canvas .rs-loading-text {
+  position: relative;
+  z-index: 1;
+  padding: 8px 12px;
+  background: #fff;
+  box-shadow:
+    0 calc(var(--rs-px) * -1) 0 0 var(--rs-ink),
+    0 var(--rs-px) 0 0 var(--rs-ink),
+    calc(var(--rs-px) * -1) 0 0 0 var(--rs-ink),
+    var(--rs-px) 0 0 0 var(--rs-ink);
+}
+
+/* ---- Eats preset --------------------------------------------------------- */
+
+.rs-place-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---- Profile preset ------------------------------------------------------ */
+
+.rs-profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.rs-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+.rs-badge-grid .rs-block {
+  width: auto;
+  height: 72px;
+  max-width: none;
+}
+
+/* ---- Leaderboard preset -------------------------------------------------- */
+
+.rs-rank-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+}
+
+.rs-rank-row .rs-block {
+  max-width: none;
+}
+
+/* ---- Empty-state card ---------------------------------------------------- */
+
+.rs-empty.nes-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  background: #fff;
+}
+
+.rs-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rs-empty-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rs-empty-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.rs-icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  color: var(--rs-ink);
+  fill: currentColor;
+  shape-rendering: crispEdges;
+  animation: rs-bob 1s steps(2, end) infinite;
+}
+
+.rs-icon .rs-icon-accent {
+  fill: var(--rs-accent, #f7d51d);
+}
+
+@keyframes rs-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.rs-empty .nes-btn {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ---- Small screens ------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .rs-rank-row {
+    grid-template-columns: 32px minmax(0, 1fr) 48px;
+    gap: 8px;
+  }
+  .rs-avatar {
+    height: 48px;
+    width: 48px;
+  }
+}
+
+/* ---- Accessibility: reduced motion --------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-block::after {
+    animation: none;
+    display: none;
+  }
+  .rs-blink,
+  .rs-icon {
+    animation: none;
+  }
+}
+
+/* ---- Restore pixel frames removed by Tailwind's reset ------------------- */
+
+.rs-card.nes-container,
+.rs-empty.nes-container,
+.rs-root .nes-btn,
+.rs-empty .nes-btn {
+  border: 0;
+  margin: 4px;
+  box-shadow:
+    0 -4px 0 #212529,
+    0 4px 0 #212529,
+    -4px 0 0 #212529,
+    4px 0 0 #212529;
+}
+
+.rs-root .nes-btn,
+.rs-empty .nes-btn {
+  padding: 6px 12px;
+  background: #fff;
+}
+
+.rs-root .nes-btn::after,
+.rs-empty .nes-btn::after {
+  inset: 0;
+}
+
+.rs-root .nes-btn.is-primary {
+  background: #209cee;
+  color: #fff;
+}
+
+.rs-root .nes-btn.is-warning,
+.rs-empty .nes-btn.is-warning {
+  background: #f7d51d;
+}
+
+.rs-root .nes-btn:focus-visible,
+.rs-empty .nes-btn:focus-visible {
+  outline: 4px dashed #209cee;
+  outline-offset: 6px;
+}
+
+.rs-loading-text {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* ---- Showcase toolbar ---------------------------------------------------- */
+
+.rs-showcase .nes-btn {
+  border: 0;
+  margin: 4px;
+  padding: 6px 12px;
+  background: #fff;
+  box-shadow:
+    0 -4px 0 #212529,
+    0 4px 0 #212529,
+    -4px 0 0 #212529,
+    4px 0 0 #212529;
+}
+
+.rs-showcase .nes-btn::after {
+  inset: 0;
+}
+
+.rs-showcase .nes-btn.is-primary {
+  background: #209cee;
+  color: #fff;
+}
+
+.rs-showcase .nes-btn.is-warning {
+  background: #f7d51d;
+}
