@@ -45,7 +45,7 @@ export default function PlaceDetailSheet({ place, onClose }: PlaceDetailSheetPro
 
           <section aria-labelledby="place-hours-heading">
             <h3 id="place-hours-heading" className="section-title !my-0">Opening hours</h3>
-            <div className="mt-3 divide-y-2 divide-dashed divide-shadow border-y-2 border-[var(--shadow)]">
+            <div className="mt-3 divide-y-2 divide-dashed divide-[var(--shadow)] border-y-2 border-[var(--shadow)]">
               {sortedHours.map((hour) => (
                 <div key={hour.dayOfWeek} className="flex items-center justify-between gap-3 py-2 text-sm">
                   <span className="text-ink">{WEEK_DAYS[hour.dayOfWeek]}</span>
@@ -62,7 +62,7 @@ export default function PlaceDetailSheet({ place, onClose }: PlaceDetailSheetPro
               {price && <span className="text-xs font-bold text-muted">Rs. {price.min}–{price.max}</span>}
             </div>
             {place.items.length > 0 ? (
-              <ul className="mt-3 divide-y-2 divide-dashed divide-shadow border-y-2 border-[var(--shadow)]">
+              <ul className="mt-3 divide-y-2 divide-dashed divide-[var(--shadow)] border-y-2 border-[var(--shadow)]">
                 {place.items.map((item) => (
                   <li key={item.id} className="flex items-center justify-between gap-3 py-3">
                     <div className="min-w-0">
