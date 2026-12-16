@@ -149,6 +149,33 @@
     padding-top: 1rem;
   }
 
+  @keyframes sheet-slide-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes sheet-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet-panel {
+      animation: sheet-slide-in 180ms ease-out;
+    }
+    .sheet-backdrop {
+      animation: sheet-fade-in 150ms ease-out;
+    }
+  }
+
   @media (width < 64rem) {
     .tab-bar {
       position: fixed;
