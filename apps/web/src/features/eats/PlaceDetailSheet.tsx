@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { getPlacePriceRange, WEEK_DAYS, type Place } from '../../lib/mockPlaces';
 
 interface PlaceDetailSheetProps {
@@ -8,7 +8,8 @@ interface PlaceDetailSheetProps {
 
 export default function PlaceDetailSheet({ place, onClose }: PlaceDetailSheetProps) {
   const price = getPlacePriceRange(place);
-  const sortedHours = [...place.hours].sort((a, b) => a.dayOfWeek - b.dayOfWeek);
+  const hoursByDay = new Map(place.hours.map((hour) => [hour.dayOfWeek, hour]));
+  const mondayFirstDays = [1, 2, 3, 4, 5, 6, 0];
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -24,7 +25,7 @@ export default function PlaceDetailSheet({ place, onClose }: PlaceDetailSheetPro
     };
   }, []);
 
-  const keepFocusInside = (event: React.KeyboardEvent<HTMLElement>) => {
+  const keepFocusInside = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key !== 'Tab') return;
 
     const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
