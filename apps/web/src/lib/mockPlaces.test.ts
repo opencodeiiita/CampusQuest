@@ -25,6 +25,8 @@ describe('mockPlaces', () => {
 
   it('derives the range from available menu items only', () => {
     const place = mockPlaces[0];
+    expect(place).toBeDefined();
+    if (!place) throw new Error('Expected the BH-1 seed place to exist');
     expect(getPlacePriceRange(place)).toEqual({ min: 30, max: 50 });
   });
 
@@ -32,8 +34,12 @@ describe('mockPlaces', () => {
     const pharmacy = mockPlaces.find((place) => place.slug === 'saraswati-gate-medical-store');
     const library = mockPlaces.find((place) => place.slug === 'iiita-central-library-night-room');
 
-    expect(pharmacy && getPlacePriceRange(pharmacy)).toEqual({ min: 100, max: 100 });
-    expect(library && getPlacePriceRange(library)).toBeNull();
+    expect(pharmacy).toBeDefined();
+    expect(library).toBeDefined();
+    if (!pharmacy || !library) throw new Error('Expected pharmacy and library seed places to exist');
+
+    expect(getPlacePriceRange({ ...pharmacy, items: [] })).toEqual({ min: 100, max: 100 });
+    expect(getPlacePriceRange(library)).toBeNull();
   });
 
   it('preserves overnight hours and day-of-week values from the seed', () => {
