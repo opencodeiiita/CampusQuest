@@ -1,3 +1,11 @@
+import maggiBowl from '../../../../assets/sprites/maggi-bowl.png';
+import kulhadChai from '../../../../assets/sprites/kulhad-chai.png';
+import atmKiosk from '../../../../assets/sprites/atm-kiosk.png';
+import libraryBook from '../../../../assets/sprites/library-book.png';
+import campusBench from '../../../../assets/sprites/campus-bench.png';
+import cc3Building from '../../../../assets/sprites/cc3-building.png';
+import hostelBuilding from '../../../../assets/sprites/hostel-building.png';
+
 export interface PlaceHour {
   dayOfWeek: number;
   openTime: string;
@@ -26,7 +34,7 @@ export interface Place {
   latitude: number;
   longitude: number;
   address: string;
-  /** Representative food photo; not a verified photo of the actual venue. */
+  /** Local repository sprite used as a representative place illustration. */
   imageUrl?: string;
   imageAlt?: string;
   avgCostForTwo: number;
@@ -62,8 +70,8 @@ export const mockPlaces: Place[] = [
     latitude: 25.4312,
     longitude: 81.7689,
     address: 'Near Boys Hostel 1, IIIT Allahabad, Jhalwa, Prayagraj',
-    imageUrl: 'https://images.unsplash.com/photo-1692273212247-f5efb3fc9b87?auto=format&fit=crop&w=1000&q=80',
-    imageAlt: 'A bowl of steaming masala noodles with vegetables',
+    imageUrl: maggiBowl,
+    imageAlt: 'Pixel-art illustration of a bowl of Maggi noodles',
     avgCostForTwo: 140,
     isLateNight: true,
     isOpen: true,
@@ -84,8 +92,8 @@ export const mockPlaces: Place[] = [
     latitude: 25.4328,
     longitude: 81.7731,
     address: 'Jhalwa Chauraha, Prayagraj',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Chai_Samosa.jpg',
-    imageAlt: 'Indian chai served with samosas',
+    imageUrl: kulhadChai,
+    imageAlt: 'Pixel-art illustration of a kulhad of chai',
     avgCostForTwo: 60,
     isLateNight: false,
     isOpen: true,
@@ -105,6 +113,8 @@ export const mockPlaces: Place[] = [
     latitude: 25.4318,
     longitude: 81.7722,
     address: 'Saraswati Gate Road, Jhalwa, Prayagraj',
+    imageUrl: atmKiosk,
+    imageAlt: 'Pixel-art illustration of a small campus essentials kiosk',
     avgCostForTwo: 100,
     isLateNight: true,
     isOpen: false,
@@ -124,6 +134,8 @@ export const mockPlaces: Place[] = [
     latitude: 25.4294,
     longitude: 81.7706,
     address: 'Central Library Block, IIIT Allahabad, Devghat, Jhalwa',
+    imageUrl: libraryBook,
+    imageAlt: 'Pixel-art illustration of a library book',
     avgCostForTwo: 0,
     isLateNight: true,
     isOpen: true,
@@ -140,6 +152,8 @@ export const mockPlaces: Place[] = [
     latitude: 25.4299,
     longitude: 81.7701,
     address: 'Central Plaza, IIIT Allahabad',
+    imageUrl: campusBench,
+    imageAlt: 'Pixel-art illustration of a campus hangout bench',
     avgCostForTwo: 0,
     isLateNight: true,
     isOpen: true,
@@ -156,6 +170,8 @@ export const mockPlaces: Place[] = [
     latitude: 25.4288,
     longitude: 81.7712,
     address: 'Academic Block, IIIT Allahabad',
+    imageUrl: cc3Building,
+    imageAlt: 'Pixel-art illustration of an academic building',
     avgCostForTwo: 0,
     isLateNight: false,
     isOpen: true,
@@ -172,6 +188,8 @@ export const mockPlaces: Place[] = [
     latitude: 25.4304,
     longitude: 81.7695,
     address: 'Health Centre Building, IIIT Allahabad',
+    imageUrl: hostelBuilding,
+    imageAlt: 'Pixel-art illustration of a campus building',
     avgCostForTwo: 0,
     isLateNight: true,
     isOpen: true,
