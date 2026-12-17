@@ -50,6 +50,18 @@ describe('DialogueBox', () => {
     expect(html).toContain('href="#rate"');
   });
 
+  it('renders the default quick actions after a completed dialogue', () => {
+    const html = renderToStaticMarkup(
+      <DialogueBox {...baseProps} lines={['']} />,
+    );
+
+    expect(html).toContain('Show on Map');
+    expect(html).toContain('Rate this Place');
+    expect(html).toContain('href="#map"');
+    expect(html).toContain('href="#rate"');
+    expect(html).toContain('Choose your response');
+  });
+
   it('provides a close control and handles an empty lines array safely', () => {
     const html = renderToStaticMarkup(
       <DialogueBox {...baseProps} lines={[]} />,
