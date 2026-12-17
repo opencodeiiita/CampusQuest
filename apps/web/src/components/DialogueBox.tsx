@@ -118,7 +118,7 @@ export function DialogueBox({
       aria-label={`Dialogue with ${speakerName}`}
       data-testid="dialogue-box"
     >
-      <div className="nes-container is-rounded with-title relative border-4 border-[var(--pixel)] bg-[var(--card)] p-3 text-[var(--ink)] shadow-[6px_6px_var(--shadow)] sm:p-5">
+      <div className="nes-container is-rounded with-title relative max-h-[75svh] overflow-y-auto overscroll-contain border-4 border-[var(--pixel)] bg-[var(--card)] p-3 text-[var(--ink)] shadow-[6px_6px_var(--shadow)] sm:max-h-[70svh] sm:p-5">
         <p className="title !mb-0 !bg-[var(--card)] !px-2 !text-[0.65rem] sm:!text-xs">
           {speakerName}
         </p>
