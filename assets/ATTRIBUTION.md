@@ -184,3 +184,9 @@ All third-party visual, map, font, and audio assets used in **CampusQuest: Jhalw
 | Level Up SFX | Audio / SFX | Utkarsh Kumar (@UtkarshCodecom) — Self-generated via a custom Python synth script, written with Claude's help; fanfare with bass line | MIT | `assets/audio/UtkarshCodecom/level-up.wav` |
 | Canteen Bell SFX | Audio / SFX | Utkarsh Kumar (@UtkarshCodecom) — Self-generated via a custom Python synth script, written with Claude's help; double ring for a ready order | MIT | `assets/audio/UtkarshCodecom/canteen-bell.wav` |
 | Robot Chirp SFX | Audio / SFX | Utkarsh Kumar (@UtkarshCodecom) — Self-generated via a custom Python synth script, written with Claude's help; four-part robot NPC chatter | MIT | `assets/audio/UtkarshCodecom/robot-chirp.wav` |
+| Fresher Hoodie Avatar | Sprite | @kishore1035 — Original 16×16 pixel art generated with Node.js | MIT | `assets/sprites/avatars/fresher-hoodie.png` |
+| Campus Captain Avatar | Sprite | @kishore1035 — Original 16×16 pixel art generated with Node.js | MIT | `assets/sprites/avatars/campus-captain.png` |
+| Chai Owl Avatar | Sprite | @kishore1035 — Original 16×16 pixel art generated with Node.js | MIT | `assets/sprites/avatars/chai-owl.png` |
+| Night Coder Avatar | Sprite | @kishore1035 — Original 16×16 pixel art generated with Node.js | MIT | `assets/sprites/avatars/night-coder.png` |
+| Pixel Scholar Avatar | Sprite | @kishore1035 — Original 16×16 pixel art generated with Node.js | MIT | `assets/sprites/avatars/pixel-scholar.png` |
+| Code Ninja Avatar | Sprite | @kishore1035 — Original 16×16 pixel art generated with Node.js | MIT | `assets/sprites/avatars/code-ninja.png` |
