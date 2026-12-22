@@ -1,0 +1,184 @@
+.map-page {
+  --map-card: var(--card);
+  --map-surface: var(--surface);
+  --map-ink: var(--ink);
+  --map-pixel: var(--pixel);
+  --map-sunlight: var(--sunlight);
+  --map-focus: var(--focus);
+}
+
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.map-jumps {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.map-jumps button {
+  padding: 0.55rem 0.85rem;
+  border: 2px solid var(--map-pixel);
+  border-radius: 999px;
+  background: var(--map-card);
+  color: var(--map-ink);
+  font: 0.75rem/1.2 var(--font-pixel);
+  box-shadow: 2px 2px var(--map-pixel);
+  cursor: pointer;
+}
+
+.map-jumps button:focus-visible,
+.map-popup button:focus-visible,
+.place-details-drawer__close:focus-visible {
+  outline: 3px solid var(--map-focus);
+  outline-offset: 3px;
+}
+
+.map-shell {
+  height: min(70vh, 52rem);
+  min-height: 32rem;
+  overflow: hidden;
+  border: 4px solid var(--map-pixel);
+  background: var(--map-surface);
+  box-shadow: 5px 5px var(--map-pixel);
+}
+
+.campus-map {
+  height: 100%;
+  width: 100%;
+}
+
+[data-theme='night'] .leaflet-tile-pane {
+  filter: brightness(0.68) saturate(0.75) hue-rotate(8deg);
+}
+
+.campusquest-marker {
+  background: none;
+  border: 0;
+}
+
+.campusquest-marker__pin {
+  --marker-color: var(--map-sunlight);
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 3px solid var(--map-card);
+  border-radius: 50% 50% 50% 8px;
+  background: var(--marker-color);
+  color: var(--map-card);
+  box-shadow: 3px 3px 0 var(--map-pixel);
+  transform: rotate(-45deg);
+}
+
+.campusquest-marker__pin span {
+  width: 9px;
+  height: 9px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+.campusquest-marker--study .campusquest-marker__pin {
+  border-radius: 8px;
+  transform: rotate(0);
+}
+
+.campusquest-marker--essentials .campusquest-marker__pin {
+  border-radius: 50%;
+  transform: rotate(0);
+}
+
+.campusquest-marker--hangout .campusquest-marker__pin {
+  border-style: dashed;
+  transform: rotate(45deg);
+}
+
+.campusquest-marker--campus .campusquest-marker__pin {
+  border-radius: 4px;
+  transform: rotate(0);
+}
+
+.map-popup {
+  display: grid;
+  min-width: 12rem;
+  gap: 0.25rem;
+  color: var(--map-ink);
+}
+
+.map-popup button {
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border: 2px solid var(--map-pixel);
+  background: var(--map-sunlight);
+  color: var(--on-sunlight);
+  font: 0.65rem/1.2 var(--font-pixel);
+  cursor: pointer;
+}
+
+.place-details-drawer {
+  position: fixed;
+  z-index: 1000;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(22rem, calc(100% - 2rem));
+  max-height: 70vh;
+  overflow: auto;
+  padding: 1.25rem;
+  border: 4px solid var(--map-pixel);
+  background: var(--map-card);
+  color: var(--map-ink);
+  box-shadow: 6px 6px var(--map-pixel);
+}
+
+.place-details-drawer h2 {
+  padding-right: 2rem;
+  font: 0.85rem/1.5 var(--font-pixel);
+}
+
+.place-details-drawer__category {
+  color: var(--map-sunlight);
+  font: 0.65rem/1.4 var(--font-pixel);
+  text-transform: capitalize;
+}
+
+.place-details-drawer__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--map-ink);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+@media (width < 48rem) {
+  .map-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .map-jumps {
+    width: 100%;
+  }
+
+  .map-jumps button {
+    flex: 1;
+  }
+
+  .map-shell {
+    height: 62dvh;
+    min-height: 28rem;
+  }
+}
+
+@media (width >= 80rem) and (height >= 50rem) {
+  .map-shell {
+    height: 68vh;
+  }
+}
