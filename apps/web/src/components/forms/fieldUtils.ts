@@ -17,8 +17,7 @@ export function useFieldIds(
   const labelId = `${baseId}-label`;
   const helperId = hasHelper ? `${baseId}-helper` : undefined;
   const errorId = hasError ? `${baseId}-error` : undefined;
-  const describedBy =
-    [ariaDescribedBy, errorId, helperId].filter(Boolean).join(' ') || undefined;
+  const describedBy = [ariaDescribedBy, errorId, helperId].filter(Boolean).join(' ') || undefined;
 
   return { baseId, labelId, helperId, errorId, describedBy };
 }

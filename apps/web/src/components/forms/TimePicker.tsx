@@ -110,8 +110,7 @@ export default function TimePicker({
 
     if (
       event.key === ':' ||
-      (event.key === 'ArrowRight' &&
-        (event.currentTarget.selectionStart ?? 0) >= hourDraft.length)
+      (event.key === 'ArrowRight' && (event.currentTarget.selectionStart ?? 0) >= hourDraft.length)
     ) {
       event.preventDefault();
       minuteRef.current?.focus();
@@ -149,8 +148,7 @@ export default function TimePicker({
       return;
     }
 
-    const paddedHour =
-      hourDraft.length === 1 ? formatTwoDigits(Number(hourDraft)) : hourDraft;
+    const paddedHour = hourDraft.length === 1 ? formatTwoDigits(Number(hourDraft)) : hourDraft;
     const paddedMinute =
       minuteDraft.length === 1 ? formatTwoDigits(Number(minuteDraft)) : minuteDraft;
 

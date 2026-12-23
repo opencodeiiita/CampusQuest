@@ -38,11 +38,7 @@ describe('TextInput', () => {
 
   it('wires error alert and aria-describedby with error before helperText', () => {
     render(
-      <TextInput
-        label="Email"
-        helperText="Use your IIITA address"
-        error="Email is required"
-      />,
+      <TextInput label="Email" helperText="Use your IIITA address" error="Email is required" />,
     );
 
     const input = screen.getByLabelText('Email');
@@ -70,14 +66,7 @@ describe('TextInput', () => {
 describe('TextArea', () => {
   it('renders label, default rows, error, and forwards ref', () => {
     const ref = createRef<HTMLTextAreaElement>();
-    render(
-      <TextArea
-        ref={ref}
-        label="Review"
-        error="Too short"
-        placeholder="Share your tip"
-      />,
-    );
+    render(<TextArea ref={ref} label="Review" error="Too short" placeholder="Share your tip" />);
 
     const textarea = screen.getByLabelText('Review') as HTMLTextAreaElement;
     expect(ref.current).toBe(textarea);
@@ -98,12 +87,7 @@ describe('TagSelector', () => {
   it('supports multiple selection and plays click sound on valid toggles', () => {
     const onChange = vi.fn();
     render(
-      <TagSelector
-        label="Amenities"
-        options={options}
-        value={['chai']}
-        onChange={onChange}
-      />,
+      <TagSelector label="Amenities" options={options} value={['chai']} onChange={onChange} />,
     );
 
     const group = screen.getByRole('group', { name: 'Amenities' });
@@ -260,9 +244,7 @@ describe('TimePicker', () => {
 
   it('supports arrow-key adjustment with wrap-around and segment navigation', () => {
     const onChange = vi.fn();
-    const { rerender } = render(
-      <TimePicker label="Time" value="23:59" onChange={onChange} />,
-    );
+    const { rerender } = render(<TimePicker label="Time" value="23:59" onChange={onChange} />);
 
     const hourInput = screen.getByLabelText('Hours') as HTMLInputElement;
     const minuteInput = screen.getByLabelText('Minutes') as HTMLInputElement;
