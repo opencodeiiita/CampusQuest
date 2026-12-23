@@ -209,7 +209,7 @@ export default function TimePicker({
             value={hourDraft}
             onChange={(event) => handleHourChange(event.target.value)}
             onKeyDown={handleHourKeyDown}
-            className="w-12 border-2 border-pixel bg-surface px-1.5 py-1 text-center font-body text-base text-ink disabled:cursor-not-allowed"
+            className="min-h-11 w-12 border-2 border-pixel bg-surface px-1.5 py-1 text-center font-body text-base text-ink disabled:cursor-not-allowed"
           />
           <span aria-hidden="true" className="font-pixel text-xs text-muted">
             :
@@ -226,7 +226,7 @@ export default function TimePicker({
             value={minuteDraft}
             onChange={(event) => handleMinuteChange(event.target.value)}
             onKeyDown={handleMinuteKeyDown}
-            className="w-12 border-2 border-pixel bg-surface px-1.5 py-1 text-center font-body text-base text-ink disabled:cursor-not-allowed"
+            className="min-h-11 w-12 border-2 border-pixel bg-surface px-1.5 py-1 text-center font-body text-base text-ink disabled:cursor-not-allowed"
           />
         </div>
 
@@ -237,7 +237,7 @@ export default function TimePicker({
           aria-label="Clear time"
           disabled={disabled || !hasContent}
           onClick={handleClear}
-          className="min-h-9 cursor-pointer border-2 border-pixel bg-surface px-2.5 font-pixel text-[10px] text-ink disabled:cursor-not-allowed disabled:opacity-50"
+          className="min-h-11 cursor-pointer border-2 border-pixel bg-surface px-2.5 font-pixel text-[10px] text-ink disabled:cursor-not-allowed disabled:opacity-50"
         >
           Clear
         </button>
