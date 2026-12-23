@@ -1,0 +1,361 @@
+@layer theme, nes, base, components, utilities;
+
+@layer components {
+  .cq-field {
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cq-field-label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink);
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .cq-field-required {
+    color: var(--closed-red);
+  }
+
+  .cq-field-helper {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .cq-field-error {
+    margin: 0;
+    color: var(--closed-red);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .cq-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+    background-color: var(--card);
+    color: var(--ink);
+    border: 3px solid var(--pixel);
+    box-shadow: 4px 4px 0 var(--shadow);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.45;
+    transition:
+      border-color 120ms ease,
+      background-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .cq-control::placeholder {
+    color: var(--muted);
+    opacity: 0.85;
+  }
+
+  .cq-control:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+
+  .cq-control:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .cq-control[aria-invalid='true'] {
+    border-color: var(--closed-red);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--closed-red) 35%, var(--shadow));
+  }
+
+  .cq-control:disabled {
+    cursor: not-allowed;
+    background-color: var(--surface);
+    color: var(--muted);
+    border-color: color-mix(in srgb, var(--pixel) 45%, transparent);
+    box-shadow: none;
+    opacity: 0.75;
+  }
+
+  .cq-textarea {
+    min-height: 6.5rem;
+    resize: vertical;
+  }
+
+  /* TagSelector */
+  .cq-tag-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .cq-tag-counter {
+    color: var(--muted);
+    font-family: var(--font-pixel);
+    font-size: 0.58rem;
+    line-height: 1.4;
+  }
+
+  .cq-tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    min-width: 0;
+    padding: 0.65rem;
+    background-color: var(--surface);
+    border: 3px solid var(--pixel);
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+
+  .cq-tag-group[data-invalid='true'] {
+    border-color: var(--closed-red);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--closed-red) 35%, var(--shadow));
+  }
+
+  .cq-tag-group[data-disabled='true'] {
+    border-color: color-mix(in srgb, var(--pixel) 45%, transparent);
+    box-shadow: none;
+    opacity: 0.75;
+  }
+
+  .cq-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    max-width: 100%;
+    padding: 0.45rem 0.75rem;
+    background-color: var(--card);
+    color: var(--ink);
+    border: 3px solid var(--pixel);
+    box-shadow: 2px 2px 0 var(--shadow);
+    cursor: pointer;
+    font-family: var(--font-pixel);
+    font-size: 0.62rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .cq-tag-chip:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: color-mix(in srgb, var(--sunlight) 28%, var(--card));
+    border-color: var(--ink);
+  }
+
+  .cq-tag-chip[aria-pressed='true'] {
+    background-color: var(--sunlight);
+    color: var(--on-sunlight);
+    border-color: var(--on-sunlight);
+    box-shadow: 2px 2px 0 var(--on-sunlight);
+  }
+
+  .cq-tag-chip[aria-pressed='true']:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--sunlight) 86%, var(--ink));
+  }
+
+  .cq-tag-chip:active:not(:disabled):not([aria-disabled='true']) {
+    translate: 1px 1px;
+  }
+
+  .cq-tag-chip:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .cq-tag-chip:disabled,
+  .cq-tag-chip[aria-disabled='true'] {
+    cursor: not-allowed;
+    background-color: var(--surface);
+    color: var(--muted);
+    border-color: color-mix(in srgb, var(--pixel) 45%, transparent);
+    box-shadow: none;
+    opacity: 0.65;
+  }
+
+  /* TimePicker */
+  .cq-time-shell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    background-color: var(--card);
+    border: 3px solid var(--pixel);
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+
+  .cq-time-shell[data-invalid='true'] {
+    border-color: var(--closed-red);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--closed-red) 35%, var(--shadow));
+  }
+
+  .cq-time-shell[data-disabled='true'] {
+    background-color: var(--surface);
+    border-color: color-mix(in srgb, var(--pixel) 45%, transparent);
+    box-shadow: none;
+    opacity: 0.75;
+  }
+
+  .cq-time-segments {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .cq-time-unit {
+    display: inline-flex;
+    align-items: stretch;
+    border: 2px solid var(--pixel);
+    background-color: var(--surface);
+  }
+
+  .cq-time-input {
+    width: 2.75rem;
+    min-height: 40px;
+    padding: 0.25rem 0.2rem;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .cq-time-input::placeholder {
+    color: var(--muted);
+    opacity: 0.85;
+  }
+
+  .cq-time-input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .cq-time-input:disabled {
+    cursor: not-allowed;
+    color: var(--muted);
+  }
+
+  .cq-time-steppers {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    border-left: 2px solid var(--pixel);
+  }
+
+  .cq-time-step {
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    min-height: 20px;
+    padding: 0;
+    background-color: var(--card);
+    color: var(--ink);
+    border: 0;
+    cursor: pointer;
+    font-size: 0.55rem;
+    line-height: 1;
+  }
+
+  .cq-time-step + .cq-time-step {
+    border-top: 2px solid var(--pixel);
+  }
+
+  .cq-time-step:hover:not(:disabled) {
+    background-color: var(--sunlight);
+    color: var(--on-sunlight);
+  }
+
+  .cq-time-step:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .cq-time-step:disabled {
+    cursor: not-allowed;
+    background-color: var(--surface);
+    color: var(--muted);
+  }
+
+  .cq-time-colon {
+    color: var(--ink);
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .cq-time-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-left: auto;
+  }
+
+  .cq-time-badge {
+    padding: 0.25rem 0.45rem;
+    background-color: var(--surface);
+    color: var(--muted);
+    border: 2px solid color-mix(in srgb, var(--pixel) 45%, transparent);
+    font-family: var(--font-pixel);
+    font-size: 0.55rem;
+    line-height: 1.2;
+  }
+
+  .cq-time-clear {
+    min-height: 36px;
+    padding: 0.35rem 0.6rem;
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--pixel);
+    box-shadow: 2px 2px 0 var(--shadow);
+    cursor: pointer;
+    font-family: var(--font-pixel);
+    font-size: 0.58rem;
+    line-height: 1.2;
+  }
+
+  .cq-time-clear:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--closed-red) 18%, var(--card));
+    border-color: var(--closed-red);
+  }
+
+  .cq-time-clear:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .cq-time-clear:disabled {
+    cursor: not-allowed;
+    color: var(--muted);
+    box-shadow: none;
+    opacity: 0.6;
+  }
+
+  @media (width < 30rem) {
+    .cq-tag-chip {
+      font-size: 0.58rem;
+      padding: 0.4rem 0.6rem;
+    }
+
+    .cq-time-actions {
+      margin-left: 0;
+    }
+  }
+}
