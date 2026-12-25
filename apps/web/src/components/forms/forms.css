@@ -385,6 +385,26 @@
   outline-offset: 2px;
 }
 
+@media (width < 48rem) {
+  .cq-form-label {
+    font-size: 0.625rem;
+  }
+
+  .cq-chip {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.825rem;
+  }
+
+  .cq-time-box {
+    gap: 0.25rem;
+    padding: 0.3rem 0.4rem;
+  }
+
+  .cq-time-segment {
+    width: 2.55rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cq-control,
   .cq-chip {
