@@ -1,0 +1,287 @@
+.form-field {
+  min-width: 0;
+}
+
+.form-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+}
+
+/* On the items, so a hidden label leaves no gap behind */
+.form-label-row > * {
+  margin-bottom: 0.5rem;
+}
+
+.form-label {
+  min-width: 0;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.form-label[data-required]::after {
+  content: ' *';
+  content: ' *' / '';
+  color: var(--closed-red);
+}
+
+.form-count,
+.form-message {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.form-message {
+  margin-top: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.form-error {
+  color: var(--closed-red);
+  font-weight: 600;
+}
+
+/* The frame around a text input, a text area and the time picker */
+.form-box {
+  width: 100%;
+  min-height: 50px;
+  border: 3px solid var(--pixel);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 3px 3px var(--shadow);
+}
+
+.form-box:hover {
+  box-shadow: 3px 3px var(--pixel);
+}
+
+.form-box:focus-visible,
+.form-time:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.form-box[aria-invalid='true'],
+.form-box[data-invalid] {
+  border-color: var(--closed-red);
+  box-shadow: 3px 3px color-mix(in srgb, var(--closed-red) 45%, var(--card));
+}
+
+/* 16px text, because iOS zooms the page when a smaller field gets focus */
+.form-control,
+.form-time input {
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.form-control::placeholder,
+.form-time input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+textarea.form-control {
+  display: block;
+  min-height: 7rem;
+  resize: vertical;
+}
+
+/* Off is shown by a dashed, flat box. The text keeps its full contrast instead of fading. */
+.form-box:disabled,
+.form-box[data-disabled],
+.form-tag:disabled,
+.form-tag[aria-disabled='true'] {
+  border-color: var(--muted);
+  border-style: dashed;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.form-control:disabled,
+.form-time input:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  cursor: not-allowed;
+}
+
+.form-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.form-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 3px solid var(--pixel);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 3px 3px var(--shadow);
+  font-size: 0.65rem;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.form-tag:enabled:not([aria-disabled]):hover {
+  box-shadow: 3px 3px var(--pixel);
+}
+
+.form-tag:enabled:not([aria-disabled]):active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px var(--pixel);
+}
+
+.form-tag:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.form-tags[data-invalid] .form-tag:enabled {
+  border-color: var(--closed-red);
+}
+
+.form-tags .form-tag[aria-pressed='true']:enabled {
+  border-color: var(--on-sunlight);
+  background: var(--sunlight);
+  color: var(--on-sunlight);
+  box-shadow: 3px 3px var(--on-sunlight);
+}
+
+/* Always takes up its space, so picking a tag never moves the others */
+.form-tag-mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  padding: 1px;
+  border: 2px solid currentColor;
+  shape-rendering: crispEdges;
+}
+
+.form-tag-mark path {
+  fill: none;
+}
+
+.form-tag[aria-pressed='true'] .form-tag-mark path {
+  fill: currentColor;
+}
+
+.form-time {
+  display: flex;
+  anchor-name: --form-time;
+  anchor-scope: --form-time;
+}
+
+.form-time input {
+  flex: 1 0 3.75rem;
+  min-width: 0;
+  padding-right: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The frame shows the focus ring instead. Browsers without :has() keep the input's own ring. */
+.form-time:has(input:focus-visible) input {
+  outline: none;
+}
+
+.form-time > button {
+  display: grid;
+  flex: 0 1 44px;
+  min-width: 24px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.form-time > button:hover:enabled {
+  background: var(--surface);
+}
+
+.form-time > button:disabled {
+  cursor: not-allowed;
+}
+
+.form-time button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.form-time svg {
+  width: 20px;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+
+.form-time-clear svg {
+  width: 16px;
+}
+
+.form-time-list {
+  display: none;
+  width: min(20rem, 100vw - 2rem);
+  margin: auto;
+  max-height: min(17rem, 45dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 3px solid var(--pixel);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 4px 4px var(--shadow);
+  scrollbar-color: var(--pixel) var(--surface);
+  scrollbar-width: thin;
+}
+
+.form-time-list:popover-open {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Browsers without anchor positioning keep the list in the middle of the screen. */
+@supports (anchor-scope: --form-time) {
+  .form-time-list {
+    position-anchor: --form-time;
+    position-area: block-end span-all;
+    position-try-fallbacks: flip-block;
+    inset: auto;
+    width: anchor-size(width);
+    margin: 6px 0;
+  }
+}
+
+/* Without popovers there is no list to open, but typing still works. */
+@supports not selector(:popover-open) {
+  .form-time > .form-time-toggle {
+    display: none;
+  }
+}
+
+.form-time-list button {
+  min-height: 44px;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.form-time-list button:hover {
+  background: var(--surface);
+}
+
+.form-time-list button[aria-selected='true'] {
+  background: var(--sunlight);
+  color: var(--on-sunlight);
+}
+
+.form-tag[aria-pressed='true']:enabled:hover,
+.form-time-list button[aria-selected='true']:hover {
+  filter: brightness(0.92);
+}
