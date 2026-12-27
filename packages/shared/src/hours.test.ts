@@ -276,3 +276,54 @@ describe('getNextStatusChange (IST UTC+5:30)', () => {
     expect(getNextStatusChange(hours, new Date(isoUtc))).toBe(expected);
   });
 });
+
+describe('hours formatting, boundaries, and invalid inputs', () => {
+  it('handles null, undefined, and empty schedules cleanly', () => {
+    const validDate = new Date('2026-12-21T06:30:00Z');
+    expect(isOpenAt(null, validDate)).toBe(false);
+    expect(isOpenAt(undefined, validDate)).toBe(false);
+    expect(isOpenAt([], validDate)).toBe(false);
+    expect(getNextStatusChange(null, validDate)).toBeNull();
+    expect(getNextStatusChange(undefined, validDate)).toBeNull();
+  });
+
+  it('accepts Date, ISO string, and epoch timestamp inputs and rejects invalid dates', () => {
+    const iso = '2026-12-21T04:00:00Z'; // 09:30 IST Monday
+    const epoch = Date.parse(iso);
+
+    expect(isOpenAt(daytimeStall, iso)).toBe(true);
+    expect(isOpenAt(daytimeStall, epoch)).toBe(true);
+
+    expect(() => isOpenAt(daytimeStall, 'not-a-date')).toThrow(RangeError);
+    expect(() => isOpenAt(daytimeStall, Number.NaN)).toThrow(RangeError);
+    expect(() => getNextStatusChange(daytimeStall, new Date('invalid'))).toThrow(RangeError);
+  });
+
+  it('throws RangeError on invalid dayOfWeek or malformed 24-hour time strings', () => {
+    const now = new Date('2026-12-21T06:30:00Z');
+    expect(() =>
+      isOpenAt([{ dayOfWeek: 7, openTime: '09:00', closeTime: '18:00', crossesMidnight: false }], now),
+    ).toThrow(RangeError);
+    expect(() =>
+      isOpenAt([{ dayOfWeek: -1, openTime: '09:00', closeTime: '18:00', crossesMidnight: false }], now),
+    ).toThrow(RangeError);
+    expect(() =>
+      isOpenAt([{ dayOfWeek: 1, openTime: '9:00', closeTime: '18:00', crossesMidnight: false }], now),
+    ).toThrow(RangeError);
+    expect(() =>
+      isOpenAt([{ dayOfWeek: 1, openTime: '25:00', closeTime: '18:00', crossesMidnight: false }], now),
+    ).toThrow(RangeError);
+    expect(() =>
+      isOpenAt([{ dayOfWeek: 1, openTime: '09:00', closeTime: '18:60', crossesMidnight: false }], now),
+    ).toThrow(RangeError);
+  });
+
+  it('formats 12:00 AM and 12:00 PM boundaries correctly in status messages', () => {
+    const noonSlot: PlaceHours = [
+      { dayOfWeek: 1, openTime: '00:00', closeTime: '12:00', crossesMidnight: false },
+    ];
+    // Sun 23:30 IST = Sun 18:00 UTC; Mon 06:00 IST = Mon 00:30 UTC
+    expect(getNextStatusChange(noonSlot, '2026-12-20T18:00:00Z')).toBe('Opens Mon at 12:00 AM');
+    expect(getNextStatusChange(noonSlot, '2026-12-21T00:30:00Z')).toBe('Closes at 12:00 PM');
+  });
+});
