@@ -1,0 +1,7 @@
+Name: Shivansh Gupta
+College: Gyan Ganga Institute of Technology & Sciences (GGITS)
+Roll Number: [Your college roll number]
+Branch: Computer Science and Engineering (CSE)
+Year(1st/2nd/3rd/4th/Dropout): 4th
+GitHub Username: shivansh700088-maker
+One Survival Tip for Your Campus: Plan your day in advance and balance academics, coding practice, and college activities consistently.
