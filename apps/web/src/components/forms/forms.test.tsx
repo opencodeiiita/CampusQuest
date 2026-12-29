@@ -24,6 +24,29 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+describe.each([
+  { name: 'TextInput', Field: TextInput },
+  { name: 'TextArea', Field: TextArea },
+])('$name descriptions', ({ Field }) => {
+  it('keeps external instructions and helper text when an error clears', () => {
+    const field = (error?: string) => (
+      <>
+        <p id="guide">Public listing</p>
+        <Field label="Address" aria-describedby="guide" error={error} helperText="Include gate" />
+      </>
+    );
+    const { rerender } = render(field('Required'));
+    const input = screen.getByRole('textbox', {
+      name: 'Address',
+      description: /Public listing.*Required.*Include gate/,
+    });
+    rerender(field());
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+    expect(screen.getByRole('textbox', { description: 'Public listing Include gate' })).toBe(input);
+  });
+});
+
 describe('TextInput', () => {
   it('renders with label association and accepts controlled updates', async () => {
     const user = userEvent.setup();
@@ -149,6 +172,35 @@ describe('TextArea', () => {
 });
 
 describe('TagSelector', () => {
+  it('wraps past disabled tags and emits values, not labels, on keyboard activation', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <TagSelector
+        label="Facilities"
+        options={[
+          { label: 'Power', value: 'power' },
+          { label: 'Internet', value: 'wifi' },
+          { label: 'Parking', value: 'parking', disabled: true },
+        ]}
+        value={['power']}
+        onChange={onChange}
+      />,
+    );
+    await user.tab();
+    expect(document.activeElement).toBe(
+      screen.getByRole('button', { name: 'Power', pressed: true }),
+    );
+    await user.keyboard('{ArrowLeft}');
+    expect(document.activeElement).toBe(
+      screen.getByRole('button', { name: 'Internet', pressed: false }),
+    );
+    expect(onChange).not.toHaveBeenCalled();
+    await user.keyboard('{Enter}');
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith(['power', 'wifi']);
+  });
+
   it('supports multi-select toggling and plays click SFX on valid changes', async () => {
     const user = userEvent.setup();
     function Wrapper() {
@@ -323,6 +375,39 @@ describe('TagSelector', () => {
 });
 
 describe('TimePicker', () => {
+  it('submits only an enabled, valid controlled time and syncs the spinbuttons', () => {
+    const onChange = vi.fn();
+    const picker = (value: string, disabled = false) => (
+      <form aria-label="Schedule">
+        <TimePicker
+          label="Start"
+          name="start"
+          value={value}
+          disabled={disabled}
+          onChange={onChange}
+        />
+      </form>
+    );
+    const { rerender } = render(picker('24:00'));
+    const form = screen.getByRole<HTMLFormElement>('form', { name: 'Schedule' });
+    expect(new FormData(form).get('start')).toBe('');
+
+    rerender(picker('00:59'));
+    const hours = screen.getByRole<HTMLInputElement>('spinbutton', {
+      name: 'Start hours',
+      value: { now: 0, max: 23 },
+    });
+    const minutes = screen.getByRole<HTMLInputElement>('spinbutton', {
+      name: 'Start minutes',
+      value: { now: 59, max: 59 },
+    });
+    expect([hours.value, minutes.value]).toEqual(['00', '59']);
+    expect(new FormData(form).getAll('start')).toEqual(['00:59']);
+    rerender(picker('00:59', true));
+    expect(new FormData(form).has('start')).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('strictly emits HH:MM values such as 09:00 and 23:30', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();

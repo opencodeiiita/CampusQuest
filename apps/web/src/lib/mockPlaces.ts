@@ -191,12 +191,23 @@ export const mockPlaces: Place[] = [
   },
 ];
 
-export function formatPriceRange(place: Place): string {
-  if (!place.items.length) {
-    return place.avgCostForTwo === 0 ? 'Free' : `₹${place.avgCostForTwo} for two`;
+function isPrice(value: number | null | undefined): value is number {
+  return value != null && Number.isInteger(value) && value >= 0;
+}
+
+export function formatPriceRange({
+  items,
+  avgCostForTwo,
+}: {
+  items?: readonly { priceInr?: number | null }[];
+  avgCostForTwo?: number | null;
+}): string {
+  const prices = (items ?? []).map((item) => item.priceInr).filter(isPrice);
+  if (!prices.length) {
+    if (!isPrice(avgCostForTwo)) return 'Price unlisted';
+    return avgCostForTwo === 0 ? 'Free' : `₹${avgCostForTwo} for two`;
   }
 
-  const prices = place.items.map((item) => item.priceInr);
   const low = Math.min(...prices);
   const high = Math.max(...prices);
   return low === high ? `₹${low}` : `₹${low}–₹${high}`;
@@ -206,7 +217,8 @@ export function formatPriceRange(place: Place): string {
 const sampleTime = { day: 1, time: '21:30' };
 export const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-export function formatTime(time: string) {
+export function formatTime(time: string | null | undefined) {
+  if (!time || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return '—';
   const hour = Number(time.slice(0, 2));
   return `${hour % 12 || 12}${time.slice(2)} ${hour < 12 ? 'AM' : 'PM'}`;
 }

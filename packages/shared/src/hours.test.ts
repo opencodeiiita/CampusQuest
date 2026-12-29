@@ -276,3 +276,30 @@ describe('getNextStatusChange (IST UTC+5:30)', () => {
     expect(getNextStatusChange(hours, new Date(isoUtc))).toBe(expected);
   });
 });
+
+describe('schedule transitions', () => {
+  it.each([null, undefined])('has no next opening for %s hours', (hours) => {
+    expect(isOpenAt(hours, 0)).toBe(false);
+    expect(getNextStatusChange(hours, 0)).toBeNull();
+  });
+
+  it('merges unsorted overlaps but preserves a one-minute break across the IST new year', () => {
+    const hours = [
+      { dayOfWeek: 5, openTime: '00:06', closeTime: '12:00' },
+      { dayOfWeek: 5, openTime: '00:00', closeTime: '00:02' },
+      { dayOfWeek: 4, openTime: '22:00', closeTime: '00:05', crossesMidnight: true },
+    ];
+    const lastSecond = Date.parse('2026-12-31T18:34:59Z');
+    expect(isOpenAt(hours, lastSecond)).toBe(true);
+    expect(getNextStatusChange(hours, lastSecond)).toBe('Closes at 12:05 AM');
+    const breakStart = '2027-01-01T00:05:00+05:30';
+    expect(isOpenAt(hours, breakStart)).toBe(false);
+    expect(getNextStatusChange(hours, breakStart)).toBe('Opens at 12:06 AM');
+    expect(getNextStatusChange(hours, '2027-01-01T00:06:00+05:30')).toBe('Closes at 12:00 PM');
+  });
+
+  it.each(['invalid', NaN, Infinity])('rejects invalid date %s even for 24/7 hours', (date) => {
+    expect(() => isOpenAt(fullWeek24Hours, date)).toThrow(RangeError);
+    expect(() => getNextStatusChange(fullWeek24Hours, date)).toThrow(RangeError);
+  });
+});

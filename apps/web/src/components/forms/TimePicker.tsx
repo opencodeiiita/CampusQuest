@@ -313,7 +313,14 @@ export function TimePicker({
           data-disabled={disabled ? 'true' : undefined}
           className="cq-time-box"
         >
-          {name && <input type="hidden" name={name} value={STRICT_TIME_RE.test(value) ? value : ''} />}
+          {name && (
+            <input
+              type="hidden"
+              name={name}
+              disabled={disabled}
+              value={STRICT_TIME_RE.test(value) ? value : ''}
+            />
+          )}
 
           <input
             ref={hourRef}

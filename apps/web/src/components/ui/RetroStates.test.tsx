@@ -1,12 +1,28 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import EmptyStateCard from './EmptyStateCard';
 import RetroSkeleton, { type RetroView } from './RetroSkeleton';
 
 const views: RetroView[] = ['map', 'eats', 'profile', 'leaderboard'];
 const noop = () => {};
 
+afterEach(cleanup);
+
 describe('RetroSkeleton', () => {
+  it('updates the live message without exposing placeholder rows as results', () => {
+    const { rerender } = render(<RetroSkeleton view="eats" count={2} />);
+    const status = screen.getByRole('status', { busy: true });
+    expect(status.getAttribute('aria-live')).toBe('polite');
+    expect(within(status).queryAllByRole('listitem')).toHaveLength(0);
+    expect(within(status).getAllByRole('listitem', { hidden: true })).toHaveLength(2);
+    rerender(<RetroSkeleton view="eats" count={0} label="Retrying…" />);
+    expect(status.textContent).toBe('Retrying…');
+    expect(within(status).queryAllByRole('listitem', { hidden: true })).toHaveLength(0);
+  });
+
   it.each(views)('announces the %s view as loading', (view) => {
     const html = renderToStaticMarkup(<RetroSkeleton view={view} />);
     expect(html).toContain('role="status"');
@@ -42,6 +58,21 @@ describe('RetroSkeleton', () => {
 });
 
 describe('EmptyStateCard', () => {
+  it('exposes a named recovery action only while a handler is available', async () => {
+    const user = userEvent.setup();
+    const retry = vi.fn();
+    const { rerender } = render(<EmptyStateCard view="map" title="No matches" onAction={retry} />);
+    const region = screen.getByRole('region', { name: 'No matches' });
+    await user.tab();
+    expect(document.activeElement).toBe(
+      within(region).getByRole('button', { name: 'Reset Filters' }),
+    );
+    await user.keyboard('{Enter}');
+    expect(retry).toHaveBeenCalledTimes(1);
+    rerender(<EmptyStateCard view="map" title="No matches" />);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
   it.each(views)('has campus copy and a button for the %s view', (view) => {
     const html = renderToStaticMarkup(<EmptyStateCard view={view} onAction={noop} />);
     expect(html).toContain('nes-container');
