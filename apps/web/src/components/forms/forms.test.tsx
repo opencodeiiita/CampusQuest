@@ -172,7 +172,7 @@ describe('TextArea', () => {
 });
 
 describe('TagSelector', () => {
-  it('wraps past disabled tags and emits values, not labels, on keyboard activation', async () => {
+  it('skips disabled tags and returns the selected value', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
@@ -375,7 +375,7 @@ describe('TagSelector', () => {
 });
 
 describe('TimePicker', () => {
-  it('submits only an enabled, valid controlled time and syncs the spinbuttons', () => {
+  it('updates the time fields and skips disabled or invalid times on submit', () => {
     const onChange = vi.fn();
     const picker = (value: string, disabled = false) => (
       <form aria-label="Schedule">
