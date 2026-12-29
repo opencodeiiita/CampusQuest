@@ -1,6 +1,6 @@
 import { createPlaceSchema } from '@campusquest/shared';
 import { describe, expect, it } from 'vitest';
-import { formatPriceRange, getPlaceStatus, mockPlaces } from './mockPlaces';
+import { formatPriceRange, formatTime, getPlaceStatus, mockPlaces } from './mockPlaces';
 
 function bySlug(slug: string) {
   const place = mockPlaces.find((entry) => entry.slug === slug);
@@ -39,5 +39,50 @@ describe('mock places', () => {
     const centre = bySlug('iiita-health-centre');
     expect(getPlaceStatus(centre, { day: 0, time: '23:59' })).toBe('Open');
     expect(getPlaceStatus(centre, { day: 1, time: '00:00' })).toBe('Hours unlisted');
+  });
+});
+describe('formatPriceRange edge cases', () => {
+  const cafe = bySlug('bh1-nescafe-night-canteen');
+
+  it('includes zero-priced items in the minimum price', () => {
+    const place = {
+      ...cafe,
+      items: [
+        { ...cafe.items[0], priceInr: 0 },
+        { ...cafe.items[1], priceInr: 50 },
+      ],
+    };
+
+    expect(formatPriceRange(place)).toBe('Γé╣0ΓÇôΓé╣50');
+  });
+
+  it('shows a single price when all menu items cost the same', () => {
+    const place = {
+      ...cafe,
+      items: cafe.items.map((item) => ({ ...item, priceInr: 45 })),
+    };
+
+    expect(formatPriceRange(place)).toBe('Γé╣45');
+  });
+
+  it('shows zero for a single free menu item', () => {
+    const place = {
+      ...cafe,
+      items: [{ ...cafe.items[0], priceInr: 0 }],
+    };
+
+    expect(formatPriceRange(place)).toBe('Γé╣0');
+  });
+});
+
+describe('formatTime', () => {
+  it.each([
+    ['00:00', '12:00 AM'],
+    ['09:05', '9:05 AM'],
+    ['12:00', '12:00 PM'],
+    ['15:30', '3:30 PM'],
+    ['23:59', '11:59 PM'],
+  ])('formats %s as %s', (input, expected) => {
+    expect(formatTime(input)).toBe(expected);
   });
 });
