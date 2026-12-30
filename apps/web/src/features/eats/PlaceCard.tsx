@@ -7,6 +7,11 @@ import maggi from '../../../../../assets/sprites/maggi-bowl.png';
 import sign from '../../../../../assets/sprites/campus-signpost.png';
 import PixelIcon from '../../components/PixelIcon';
 import { formatPriceRange, getPlaceStatus, type Place } from '../../lib/mockPlaces';
+import {
+  evaluatePlaceOpenStatus,
+  getPlaceRating,
+  type FilterTimeContext,
+} from './usePlaceFilters';
 
 const artwork: Record<string, ReactNode> = {
   'bh1-nescafe-night-canteen': <img src={maggi} alt="" />,
@@ -40,20 +45,44 @@ const statusColors = {
   'Hours unlisted': 'text-muted',
 };
 
-export function PlaceBadges({ place }: { place: Place }) {
-  const status = getPlaceStatus(place);
+export function PlaceBadges({
+  place,
+  filterTime,
+}: {
+  place: Place;
+  filterTime?: FilterTimeContext | null;
+}) {
+  const status = filterTime ? evaluatePlaceOpenStatus(place, filterTime) : getPlaceStatus(place);
+  const rating = getPlaceRating(place);
+
   return (
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold sm:text-sm">
       <span className="place-category">{place.category}</span>
       <span className={statusColors[status]}>
         <span className="mr-1.5 inline-block size-2 bg-current align-middle" />
         {status}
+        {filterTime ? ` ${filterTime.badgeSuffix}` : ''}
       </span>
+      {rating !== null && (
+        <span className="text-ink">
+          <span aria-hidden="true">★ </span>
+          {rating}
+          <span className="sr-only"> out of 5</span>
+        </span>
+      )}
     </span>
   );
 }
 
-export default function PlaceCard({ place, onSelect }: { place: Place; onSelect: () => void }) {
+export default function PlaceCard({
+  place,
+  filterTime,
+  onSelect,
+}: {
+  place: Place;
+  filterTime?: FilterTimeContext | null;
+  onSelect: () => void;
+}) {
   return (
     <button
       type="button"
@@ -66,7 +95,7 @@ export default function PlaceCard({ place, onSelect }: { place: Place; onSelect:
         {artwork[place.slug] ?? <img src={sign} alt="" />}
       </span>
       <span className="min-w-0 flex-1">
-        <PlaceBadges place={place} />
+        <PlaceBadges place={place} filterTime={filterTime} />
         <span className="my-1.5 block text-base leading-tight font-bold text-pretty lg:text-xl">
           {place.name}
         </span>

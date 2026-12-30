@@ -1,6 +1,7 @@
 import DevAuthSwitcher from './DevAuthSwitcher';
 import { useState, type MouseEvent } from 'react';
 import compass from '../../../../assets/sprites/quest-compass.png';
+import { usePlaceFilterSearch } from '../features/eats/usePlaceFilters';
 import { playSfx } from '../lib/audio';
 import MuteToggle from './MuteToggle';
 import PixelIcon from './PixelIcon';
@@ -47,6 +48,8 @@ export default function Navbar({
   signedIn = false,
   onLogout,
 }: NavbarProps) {
+  const filterSearch = usePlaceFilterSearch();
+  const syncedPlaceSearch = activeTab === 'eats' || activeTab === 'map' ? filterSearch : '';
   const [title, edition] = appName.split(': ');
   const [night, setNight] = useState(
     () => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'night',
@@ -90,17 +93,21 @@ export default function Navbar({
         </a>
 
         <nav aria-label="Primary navigation" className="tab-bar">
-          {NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator').map((item) => (
-            <a
-              key={item.id}
-              href={item.path}
-              aria-current={activeTab === item.id ? 'page' : undefined}
-              onClick={(e) => follow(e, item.path)}
-            >
-              <PixelIcon name={item.id} />
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator').map((item) => {
+            const href =
+              item.id === 'eats' || item.id === 'map' ? `${item.path}${syncedPlaceSearch}` : item.path;
+            return (
+              <a
+                key={item.id}
+                href={href}
+                aria-current={activeTab === item.id ? 'page' : undefined}
+                onClick={(e) => follow(e, item.path)}
+              >
+                <PixelIcon name={item.id} />
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div

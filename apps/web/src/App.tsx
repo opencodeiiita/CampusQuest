@@ -134,11 +134,19 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
 
   const activeTab = resolveTab(pathname, role);
 
+  const isPlaceFilterRoute = (path: string) => {
+    const tab = resolveTab(path, role);
+    return tab === 'eats' || tab === 'map';
+  };
+
   const navigate = (nextPath: `/${TabId}`) => {
     setPathname(nextPath);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
       window.scrollTo(0, 0);
-      window.history.pushState(null, '', nextPath);
+      const keepFilters =
+        isPlaceFilterRoute(window.location.pathname) && isPlaceFilterRoute(nextPath);
+      const nextUrl = keepFilters ? `${nextPath}${window.location.search}` : nextPath;
+      window.history.pushState(null, '', nextUrl);
     }
   };
 
@@ -223,36 +231,24 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
 
         {!loading && user && (
           <p className="mb-4 text-sm">
-            Signed in as <strong>{user.displayName}</strong>
-            {' '}({user.role})
+            Signed in as <strong>{user.displayName}</strong> ({user.role})
           </p>
         )}
 
         {!loading && !user && (
-          <section
-            aria-label="Sign in"
-            className="mb-4 flex flex-wrap items-center gap-3"
-          >
+          <section aria-label="Sign in" className="mb-4 flex flex-wrap items-center gap-3">
             {devAuth && (
-              <p className="text-sm">
-                Choose Student or Mod to start a development session.
-              </p>
+              <p className="text-sm">Choose Student or Mod to start a development session.</p>
             )}
 
             {providers.github && (
-              <a
-                className="border-2 border-pixel bg-card px-4 py-2"
-                href={oauthLoginUrl('github')}
-              >
+              <a className="border-2 border-pixel bg-card px-4 py-2" href={oauthLoginUrl('github')}>
                 Sign in with GitHub
               </a>
             )}
 
             {providers.google && (
-              <a
-                className="border-2 border-pixel bg-card px-4 py-2"
-                href={oauthLoginUrl('google')}
-              >
+              <a className="border-2 border-pixel bg-card px-4 py-2" href={oauthLoginUrl('google')}>
                 Sign in with Google
               </a>
             )}
