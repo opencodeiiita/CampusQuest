@@ -138,7 +138,14 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     setPathname(nextPath);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
       window.scrollTo(0, 0);
-      window.history.pushState(null, '', nextPath);
+      const currentTab = resolveTab(window.location.pathname, role);
+      const nextTab = resolveTab(nextPath, role);
+      const preserveFilterSearch =
+        (currentTab === 'eats' || currentTab === 'map') &&
+        (nextTab === 'eats' || nextTab === 'map')
+          ? window.location.search
+          : '';
+      window.history.pushState(null, '', `${nextPath}${preserveFilterSearch}`);
     }
   };
 
