@@ -1,6 +1,5 @@
-import { FilterTime } from './usePlaceFilters';
 import type { PlaceHourInput } from '@campusquest/shared';
-import { useContext, useRef, type Ref } from 'react';
+import { useRef, type Ref } from 'react';
 import canteen from '../../../../../assets/sprites/night-canteen.png';
 import cart from '../../../../../assets/sprites/jhalwa-juice-cart.png';
 import sign from '../../../../../assets/sprites/campus-signpost.png';
@@ -65,7 +64,6 @@ function PlaceHeader({ place }: { place: Place }) {
 }
 
 function PlaceDetails({ place }: { place: Place }) {
-  const time = useContext(FilterTime);
   return (
     <>
       <div>
@@ -96,7 +94,7 @@ function PlaceDetails({ place }: { place: Place }) {
           </svg>
           Hours
           <span className="ml-auto font-body text-xs font-medium text-muted">
-            {time ? (time === 'now' ? 'Now · IST' : formatTime(time) + ' IST') : sampleTimeLabel}
+            {sampleTimeLabel}
           </span>
         </h3>
         <OpeningHours hours={place.hours} />

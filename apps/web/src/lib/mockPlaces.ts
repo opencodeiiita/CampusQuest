@@ -2,17 +2,13 @@ import type { CreatePlaceInput, PlaceItemInput } from '@campusquest/shared';
 
 export interface Place extends Required<CreatePlaceInput> {
   slug: string;
-  tags: string[];
-  averageRating: number | null;
   items: (PlaceItemInput & { id: string })[];
 }
 
-// Tags and ratings are illustrative web-only fixtures. Other data mirrors placesData in apps/api/prisma/seed.ts. Place IDs are generated, so use slugs as keys.
+// Mirrors placesData in apps/api/prisma/seed.ts. Place IDs are generated, so use slugs as keys.
 export const mockPlaces: Place[] = [
   {
     slug: 'bh1-nescafe-night-canteen',
-    tags: ['noodles'],
-    averageRating: 4.5,
     name: 'BH-1 Nescafe & Night Canteen',
     description: 'Go-to late-night hostel canteen for hot Maggi, cold coffee, and post-lab snacks.',
     category: 'food',
@@ -60,8 +56,6 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'jhalwa-chauraha-chai-corner',
-    tags: ['street food'],
-    averageRating: 3.8,
     name: 'Jhalwa Chauraha Chai & Samosa Corner',
     description:
       'Classic roadside tea stall outside the main gate for evening chai and hot samosas.',
@@ -97,8 +91,6 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'saraswati-gate-medical-store',
-    tags: ['first aid'],
-    averageRating: 4.1,
     name: 'Saraswati Gate Medical & Essentials',
     description: 'Late-evening pharmacy and daily essentials shop near the campus gate.',
     category: 'essentials',
@@ -135,8 +127,6 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'iiita-health-centre',
-    tags: ['emergency'],
-    averageRating: null,
     name: 'IIITA Health Centre & Ambulance Bay',
     description: '24/7 campus medical clinic and emergency ambulance dispatch point.',
     category: 'essentials',
@@ -159,8 +149,6 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'iiita-central-library-night-room',
-    tags: ['reading'],
-    averageRating: 4.7,
     name: 'IIITA Central Library (Night Reading Room)',
     description:
       'Quiet air-conditioned study hall with power outlets open past midnight during exams.',
@@ -182,8 +170,6 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'muktaangan-open-air-theatre',
-    tags: ['music'],
-    averageRating: 3.6,
     name: 'Muktaangan Open Air Theatre',
     description:
       'Heart of IIITA cultural nights, Effervescence events, and late-evening jam sessions.',
@@ -199,8 +185,6 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'admin-lecture-hall-complex',
-    tags: ['lectures'],
-    averageRating: null,
     name: 'Lecture Hall Complex (CC-1 / CC-2)',
     description: 'Main academic labs, coding contest venues, and daytime classrooms.',
     category: 'campus',

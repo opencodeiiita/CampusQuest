@@ -138,10 +138,7 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     setPathname(nextPath);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
       window.scrollTo(0, 0);
-      const switchingViews =
-        (activeTab === 'map' && nextPath === '/eats') ||
-        (activeTab === 'eats' && nextPath === '/map');
-      window.history.pushState(null, '', nextPath + (switchingViews ? window.location.search : ''));
+      window.history.pushState(null, '', nextPath);
     }
   };
 
