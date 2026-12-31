@@ -90,7 +90,7 @@ export default function FilterBar({
       className={['cq-filter-bar', className].filter(Boolean).join(' ')}
     >
       <div className="cq-filter-top" role="search">
-        <label className="cq-filter-search flex min-h-11 min-w-0 flex-1 items-center gap-2 border-2 border-pixel bg-surface px-3">
+        <label className="cq-filter-search flex min-h-11 items-center gap-2 border-2 border-pixel bg-surface px-3">
           <svg
             aria-hidden="true"
             width="18"

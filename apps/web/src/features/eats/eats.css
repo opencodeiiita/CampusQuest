@@ -47,6 +47,11 @@
   gap: 0.5rem;
 }
 
+.cq-filter-search {
+  flex: 1 1 11rem;
+  min-width: min(11rem, 100%);
+}
+
 .cq-filter-search:focus-within {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
