@@ -14,6 +14,7 @@ import {
   type Place,
 } from '../../lib/mockPlaces';
 import { PlaceBadges } from './PlaceCard';
+import type { FilterTimeContext } from './usePlaceFilters';
 
 function timeRange(row: PlaceHourInput | undefined) {
   if (!row) return 'Not listed';
@@ -63,12 +64,18 @@ function PlaceHeader({ place }: { place: Place }) {
   );
 }
 
-function PlaceDetails({ place }: { place: Place }) {
+function PlaceDetails({
+  place,
+  filterTime,
+}: {
+  place: Place;
+  filterTime?: FilterTimeContext | null;
+}) {
   return (
     <>
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <PlaceBadges place={place} />
+          <PlaceBadges place={place} filterTime={filterTime} />
           <strong>{formatPriceRange(place)}</strong>
         </div>
         <h2 id="place-title" className="my-2 font-body text-2xl leading-tight font-bold">
@@ -94,7 +101,7 @@ function PlaceDetails({ place }: { place: Place }) {
           </svg>
           Hours
           <span className="ml-auto font-body text-xs font-medium text-muted">
-            {sampleTimeLabel}
+            {filterTime ? filterTime.statusSummary : sampleTimeLabel}
           </span>
         </h3>
         <OpeningHours hours={place.hours} />
@@ -137,9 +144,10 @@ function PlaceDetails({ place }: { place: Place }) {
 interface SheetProps {
   ref?: Ref<HTMLDialogElement>;
   place: Place | null;
+  filterTime?: FilterTimeContext | null;
 }
 
-export default function PlaceDetailSheet({ ref, place }: SheetProps) {
+export default function PlaceDetailSheet({ ref, place, filterTime }: SheetProps) {
   const content = useRef<HTMLDivElement>(null);
 
   return (
@@ -167,7 +175,7 @@ export default function PlaceDetailSheet({ ref, place }: SheetProps) {
             className="place-info flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6"
             tabIndex={0}
           >
-            <PlaceDetails place={place} />
+            <PlaceDetails place={place} filterTime={filterTime} />
           </div>
           <footer className="place-actions grid grid-cols-2 gap-3 border-t-2 border-pixel bg-surface p-3 sm:p-4">
             <button type="button" disabled>

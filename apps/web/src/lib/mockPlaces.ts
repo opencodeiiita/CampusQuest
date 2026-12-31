@@ -2,6 +2,8 @@ import type { CreatePlaceInput, PlaceItemInput } from '@campusquest/shared';
 
 export interface Place extends Required<CreatePlaceInput> {
   slug: string;
+  averageRating?: number | null;
+  tags?: readonly string[];
   items: (PlaceItemInput & { id: string })[];
 }
 
@@ -9,6 +11,8 @@ export interface Place extends Required<CreatePlaceInput> {
 export const mockPlaces: Place[] = [
   {
     slug: 'bh1-nescafe-night-canteen',
+    averageRating: 4.5,
+    tags: ['late-night', 'maggi', 'hostel', 'coffee'],
     name: 'BH-1 Nescafe & Night Canteen',
     description: 'Go-to late-night hostel canteen for hot Maggi, cold coffee, and post-lab snacks.',
     category: 'food',
@@ -56,6 +60,8 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'jhalwa-chauraha-chai-corner',
+    averageRating: 4.2,
+    tags: ['chai', 'budget', 'street-food', 'snacks'],
     name: 'Jhalwa Chauraha Chai & Samosa Corner',
     description:
       'Classic roadside tea stall outside the main gate for evening chai and hot samosas.',
@@ -91,6 +97,8 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'saraswati-gate-medical-store',
+    averageRating: 3.6,
+    tags: ['pharmacy', 'urgent', 'medical'],
     name: 'Saraswati Gate Medical & Essentials',
     description: 'Late-evening pharmacy and daily essentials shop near the campus gate.',
     category: 'essentials',
@@ -127,6 +135,7 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'iiita-health-centre',
+    tags: ['24x7', 'clinic', 'emergency'],
     name: 'IIITA Health Centre & Ambulance Bay',
     description: '24/7 campus medical clinic and emergency ambulance dispatch point.',
     category: 'essentials',
@@ -149,6 +158,8 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'iiita-central-library-night-room',
+    averageRating: 4.8,
+    tags: ['quiet', 'ac', 'exams', 'study'],
     name: 'IIITA Central Library (Night Reading Room)',
     description:
       'Quiet air-conditioned study hall with power outlets open past midnight during exams.',
@@ -170,6 +181,8 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'muktaangan-open-air-theatre',
+    averageRating: 4.3,
+    tags: ['cultural', 'events', 'evening'],
     name: 'Muktaangan Open Air Theatre',
     description:
       'Heart of IIITA cultural nights, Effervescence events, and late-evening jam sessions.',
