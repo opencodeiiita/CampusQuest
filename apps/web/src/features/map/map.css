@@ -266,6 +266,59 @@
   z-index: 950;
 }
 
+.map-empty-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+  pointer-events: none;
+}
+
+.map-empty-banner {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: min(24rem, 100%);
+  padding: 1rem 1.25rem;
+  background-color: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--pixel);
+  box-shadow: 4px 4px 0 var(--shadow);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.map-empty-title {
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.map-empty-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.map-empty-btn {
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  background-color: var(--sunlight);
+  color: var(--on-sunlight);
+  border: 2px solid var(--on-sunlight);
+  box-shadow: 2px 2px 0 var(--on-sunlight);
+  font-size: 0.6rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.map-empty-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
 @media (width < 48rem) {
   .campus-map {
     height: clamp(22rem, 56dvh, 30rem);

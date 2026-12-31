@@ -5,7 +5,9 @@ import { flushSync } from 'react-dom';
 import { MapContainer, TileLayer } from 'react-leaflet';
 import compass from '../../../../../assets/sprites/explorer-compass.png';
 import CampusBanner from '../../components/CampusBanner';
+import FilterBar from '../../components/FilterBar';
 import RetroCard from '../../components/RetroCard';
+import { usePlaceFilters } from '../../hooks/usePlaceFilters';
 import { playSfx } from '../../lib/audio';
 import { mockPlaces, type Place } from '../../lib/mockPlaces';
 import PlaceDetailSheet from '../eats/PlaceDetailSheet';
@@ -33,7 +35,9 @@ export default function MapPage(_props: MapPageProps) {
   const mapRef = useRef<LeafletMap | null>(null);
   const sheet = useRef<HTMLDialogElement>(null);
 
-  const places = useMemo(() => getMappablePlaces(mockPlaces), []);
+  const mappablePlaces = useMemo(() => getMappablePlaces(mockPlaces), []);
+  const { filters, filteredPlaces, hasActiveFilters, setFilter, clearFilters } =
+    usePlaceFilters(mappablePlaces);
 
   function showPlace(place: Place) {
     // Match EatsPage: commit the selected place so the native dialog has its title before focus.
@@ -59,11 +63,24 @@ export default function MapPage(_props: MapPageProps) {
     }
   }
 
+  function handleResetFilters() {
+    playSfx('click');
+    clearFilters();
+  }
+
   return (
     <section aria-labelledby="map-controls-label">
       <CampusBanner icon={compass} title="Interactive Campus Map">
         Explore IIIT Allahabad and Jhalwa spots. Click any pin for prices, hours and details.
       </CampusBanner>
+
+      <FilterBar
+        filters={filters}
+        onFilterChange={setFilter}
+        onClearFilters={clearFilters}
+        hasActiveFilters={hasActiveFilters}
+        className="mb-4"
+      />
 
       <div
         role="group"
@@ -97,10 +114,30 @@ export default function MapPage(_props: MapPageProps) {
             scrollWheelZoom
           >
             <TileLayer url={OSM_TILE_URL} attribution={OSM_ATTRIBUTION} maxZoom={MAP_MAX_ZOOM} />
-            {places.map((place) => (
+            {filteredPlaces.map((place) => (
               <CategoryMarker key={place.slug} place={place} onSelectPlace={showPlace} />
             ))}
           </MapContainer>
+
+          {filteredPlaces.length === 0 && (
+            <div role="status" className="map-empty-overlay">
+              <div className="map-empty-banner">
+                <p className="map-empty-title font-pixel">No pins match these filters</p>
+                <p className="map-empty-text">
+                  Try widening your search, budget, rating, or time filter to see campus spots.
+                </p>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="map-empty-btn font-pixel"
+                  >
+                    Reset Filters
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </RetroCard>
 

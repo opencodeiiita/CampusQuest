@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, render, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -73,4 +74,22 @@ describe('App admin redirect guard', () => {
       expect(replaceSpy).not.toHaveBeenCalled();
     },
   );
+
+  it('preserves active filter query params when switching between /eats and /map', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/eats?q=chai&category=food&time=03:00');
+    render(<App initialRole="student" />);
+
+    await waitFor(() => {
+      expect(document.body.textContent).not.toContain('Restoring session...');
+    });
+
+    await user.click(screen.getByRole('link', { name: 'Map' }));
+    expect(window.location.pathname).toBe('/map');
+    expect(window.location.search).toBe('?q=chai&category=food&time=03%3A00');
+
+    await user.click(screen.getByRole('link', { name: 'Eats' }));
+    expect(window.location.pathname).toBe('/eats');
+    expect(window.location.search).toBe('?q=chai&category=food&time=03%3A00');
+  });
 });

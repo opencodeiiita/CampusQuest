@@ -135,10 +135,17 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
   const activeTab = resolveTab(pathname, role);
 
   const navigate = (nextPath: `/${TabId}`) => {
+    const shouldPreserveSearch =
+      (activeTab === 'eats' || activeTab === 'map') &&
+      (nextPath === '/eats' || nextPath === '/map');
+    const currentSearch = typeof window !== 'undefined' ? window.location.search : '';
+    const nextUrl =
+      shouldPreserveSearch && currentSearch ? `${nextPath}${currentSearch}` : nextPath;
+
     setPathname(nextPath);
-    if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
+    if (typeof window !== 'undefined' && `${window.location.pathname}${window.location.search}` !== nextUrl) {
       window.scrollTo(0, 0);
-      window.history.pushState(null, '', nextPath);
+      window.history.pushState(null, '', nextUrl);
     }
   };
 

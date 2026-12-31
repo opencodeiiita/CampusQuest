@@ -11,7 +11,7 @@ it('returns focus to search when the empty-state reset button disappears', async
   render(<EatsPage />);
   const search = screen.getByRole('searchbox');
   await user.type(search, 'zzzzz');
-  screen.getByRole('button', { name: 'Clear search and filters' }).focus();
+  screen.getByRole('button', { name: 'Clear Search' }).focus();
   await user.keyboard('{Enter}');
 
   expect(document.activeElement).toBe(search);
