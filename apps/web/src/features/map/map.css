@@ -221,9 +221,12 @@
 }
 
 .campus-map .leaflet-container .leaflet-control-zoom a {
-  width: 34px;
-  height: 34px;
-  line-height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  line-height: 1;
   background-color: var(--card);
   color: var(--ink);
   border-radius: 0;
