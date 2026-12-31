@@ -20,16 +20,18 @@ export default function CategoryMarker({ place, onSelectPlace }: CategoryMarkerP
   const status = getPlaceStatus(place);
   const priceRange = formatPriceRange(place);
 
+  // The marker box is the touch target: 44x54 so it clears the 44px minimum used across the app.
+  // The 34x42 pin art is centred and bottom-anchored in CSS, so the tip stays on the coordinate.
   // Memoize the divIcon so Leaflet doesn't rebuild the DOM icon on unrelated re-renders.
   const icon = useMemo(
     () =>
       L.divIcon({
         className: 'campus-marker',
         html: buildCategoryMarkerHtml(place.category),
-        iconSize: [34, 42],
-        // Bottom-center tip of the pin aligns directly to [latitude, longitude].
-        iconAnchor: [17, 42],
-        popupAnchor: [0, -38],
+        iconSize: [44, 54],
+        // Bottom-centre tip of the pin aligns directly to [latitude, longitude].
+        iconAnchor: [22, 54],
+        popupAnchor: [0, -46],
       }),
     [place.category],
   );

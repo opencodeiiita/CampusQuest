@@ -69,6 +69,18 @@
   border: none;
 }
 
+/*
+ * The marker box (44x54, set by iconSize in CategoryMarker) is the touch target.
+ * Keep the 34x42 pin art centred and bottom-anchored so its tip stays on the
+ * coordinate, which is why iconAnchor is the bottom-centre of this box.
+ * Nested under .campus-map to beat leaflet.css's .leaflet-marker-icon { display: block }.
+ */
+.campus-map .leaflet-container .campus-marker {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
 .campus-marker:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
