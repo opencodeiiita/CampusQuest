@@ -6,9 +6,12 @@ import { MapContainer, TileLayer } from 'react-leaflet';
 import compass from '../../../../../assets/sprites/explorer-compass.png';
 import CampusBanner from '../../components/CampusBanner';
 import RetroCard from '../../components/RetroCard';
+import EmptyStateCard from '../../components/ui/EmptyStateCard';
 import { playSfx } from '../../lib/audio';
 import { mockPlaces, type Place } from '../../lib/mockPlaces';
+import FilterBar from '../eats/FilterBar';
 import PlaceDetailSheet from '../eats/PlaceDetailSheet';
+import { filterPlaces, usePlaceFilters } from '../eats/usePlaceFilters';
 import '../eats/eats.css';
 import CategoryMarker from './CategoryMarker';
 import {
@@ -28,12 +31,24 @@ export interface MapPageProps {
 }
 
 export default function MapPage(_props: MapPageProps) {
+  const {
+    filters,
+    setQuery,
+    setCategory,
+    setMaxPrice,
+    setMinRating,
+    setTime,
+    clearFilters,
+    isFiltered,
+    activeCount,
+  } = usePlaceFilters();
   const [selected, setSelected] = useState<Place | null>(null);
   const [activeJump, setActiveJump] = useState<MapViewTarget['id']>(CAMPUS_VIEW.id);
   const mapRef = useRef<LeafletMap | null>(null);
   const sheet = useRef<HTMLDialogElement>(null);
 
-  const places = useMemo(() => getMappablePlaces(mockPlaces), []);
+  const mappablePlaces = useMemo(() => getMappablePlaces(mockPlaces), []);
+  const places = useMemo(() => filterPlaces(mappablePlaces, filters), [mappablePlaces, filters]);
 
   function showPlace(place: Place) {
     // Match EatsPage: commit the selected place so the native dialog has its title before focus.
@@ -86,23 +101,43 @@ export default function MapPage(_props: MapPageProps) {
         ))}
       </div>
 
-      <RetroCard className="map-frame p-0">
-        <div className="campus-map">
-          <MapContainer
-            ref={mapRef}
-            center={[CAMPUS_VIEW.lat, CAMPUS_VIEW.lng]}
-            zoom={CAMPUS_VIEW.zoom}
-            minZoom={MAP_MIN_ZOOM}
-            maxZoom={MAP_MAX_ZOOM}
-            scrollWheelZoom
-          >
-            <TileLayer url={OSM_TILE_URL} attribution={OSM_ATTRIBUTION} maxZoom={MAP_MAX_ZOOM} />
-            {places.map((place) => (
-              <CategoryMarker key={place.slug} place={place} onSelectPlace={showPlace} />
-            ))}
-          </MapContainer>
-        </div>
-      </RetroCard>
+      <FilterBar
+        filters={filters}
+        isFiltered={isFiltered}
+        activeCount={activeCount}
+        onQueryChange={setQuery}
+        onCategoryChange={setCategory}
+        onMaxPriceChange={setMaxPrice}
+        onMinRatingChange={setMinRating}
+        onTimeChange={setTime}
+        onClear={clearFilters}
+      />
+
+      <div className="relative">
+        <RetroCard className="map-frame p-0">
+          <div className="campus-map" inert={places.length === 0 || undefined}>
+            <MapContainer
+              ref={mapRef}
+              center={[CAMPUS_VIEW.lat, CAMPUS_VIEW.lng]}
+              zoom={CAMPUS_VIEW.zoom}
+              minZoom={MAP_MIN_ZOOM}
+              maxZoom={MAP_MAX_ZOOM}
+              scrollWheelZoom
+            >
+              <TileLayer url={OSM_TILE_URL} attribution={OSM_ATTRIBUTION} maxZoom={MAP_MAX_ZOOM} />
+              {places.map((place) => (
+                <CategoryMarker key={place.slug} place={place} onSelectPlace={showPlace} />
+              ))}
+            </MapContainer>
+          </div>
+        </RetroCard>
+
+        {places.length === 0 && (
+          <div className="absolute inset-0 z-[1001] flex items-center justify-center bg-surface/85 p-4 backdrop-blur-[1px]">
+            <EmptyStateCard view="map" onAction={clearFilters} className="max-w-md" />
+          </div>
+        )}
+      </div>
 
       <PlaceDetailSheet ref={sheet} place={selected} />
     </section>

@@ -3,6 +3,8 @@ import type { CreatePlaceInput, PlaceItemInput } from '@campusquest/shared';
 export interface Place extends Required<CreatePlaceInput> {
   slug: string;
   items: (PlaceItemInput & { id: string })[];
+  rating?: number;
+  tags?: string[];
 }
 
 // Mirrors placesData in apps/api/prisma/seed.ts. Place IDs are generated, so use slugs as keys.
@@ -18,6 +20,8 @@ export const mockPlaces: Place[] = [
     address: 'Near Boys Hostel 1, IIIT Allahabad',
     avgCostForTwo: 140,
     isLateNight: true,
+    rating: 4.6,
+    tags: ['late-night', 'maggi', 'coffee'],
     hours: [
       { dayOfWeek: 0, openTime: '18:00', closeTime: '03:30', crossesMidnight: true },
       { dayOfWeek: 1, openTime: '18:00', closeTime: '03:30', crossesMidnight: true },
@@ -66,6 +70,8 @@ export const mockPlaces: Place[] = [
     address: 'Jhalwa Chauraha, Prayagraj',
     avgCostForTwo: 60,
     isLateNight: false,
+    rating: 4.2,
+    tags: ['chai', 'samosa', 'breakfast'],
     hours: [
       { dayOfWeek: 1, openTime: '06:30', closeTime: '22:00', crossesMidnight: false },
       { dayOfWeek: 6, openTime: '06:30', closeTime: '22:00', crossesMidnight: false },
@@ -100,6 +106,8 @@ export const mockPlaces: Place[] = [
     address: 'Saraswati Gate Road, Jhalwa',
     avgCostForTwo: 100,
     isLateNight: true,
+    rating: 3.5,
+    tags: ['pharmacy', 'medical'],
     hours: [
       { dayOfWeek: 0, openTime: '08:00', closeTime: '01:00', crossesMidnight: true },
       { dayOfWeek: 1, openTime: '08:00', closeTime: '01:00', crossesMidnight: true },
@@ -136,6 +144,8 @@ export const mockPlaces: Place[] = [
     address: 'Health Centre Building, IIIT Allahabad',
     avgCostForTwo: 0,
     isLateNight: true,
+    rating: 4.1,
+    tags: ['24x7', 'medical', 'emergency'],
     hours: [
       { dayOfWeek: 0, openTime: '00:00', closeTime: '23:59', crossesMidnight: false },
       { dayOfWeek: 1, openTime: '00:00', closeTime: '23:59', crossesMidnight: false },
@@ -159,6 +169,8 @@ export const mockPlaces: Place[] = [
     address: 'Central Library Block, IIIT Allahabad, Devghat, Jhalwa',
     avgCostForTwo: 0,
     isLateNight: true,
+    rating: 4.5,
+    tags: ['study', 'ac', 'quiet'],
     hours: [
       { dayOfWeek: 1, openTime: '08:00', closeTime: '02:00', crossesMidnight: true },
       { dayOfWeek: 2, openTime: '08:00', closeTime: '02:00', crossesMidnight: true },
@@ -180,6 +192,8 @@ export const mockPlaces: Place[] = [
     address: 'Central Plaza, IIIT Allahabad',
     avgCostForTwo: 0,
     isLateNight: true,
+    rating: 4.4,
+    tags: ['events', 'hangout'],
     hours: [{ dayOfWeek: 6, openTime: '00:00', closeTime: '23:59', crossesMidnight: false }],
     items: [],
   },
@@ -194,6 +208,8 @@ export const mockPlaces: Place[] = [
     address: 'Academic Block, IIIT Allahabad',
     avgCostForTwo: 0,
     isLateNight: false,
+    rating: 3.8,
+    tags: ['labs', 'classrooms'],
     hours: [{ dayOfWeek: 1, openTime: '08:00', closeTime: '21:00', crossesMidnight: false }],
     items: [],
   },

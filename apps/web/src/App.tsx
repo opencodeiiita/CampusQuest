@@ -134,11 +134,17 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
 
   const activeTab = resolveTab(pathname, role);
 
+  const isFilterTab = (path: string) => path === '/eats' || path === '/map';
+
   const navigate = (nextPath: `/${TabId}`) => {
     setPathname(nextPath);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
       window.scrollTo(0, 0);
-      window.history.pushState(null, '', nextPath);
+      const search =
+        isFilterTab(window.location.pathname) && isFilterTab(nextPath)
+          ? window.location.search
+          : '';
+      window.history.pushState(null, '', `${nextPath}${search}`);
     }
   };
 

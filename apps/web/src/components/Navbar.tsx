@@ -1,5 +1,5 @@
 import DevAuthSwitcher from './DevAuthSwitcher';
-import { useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import compass from '../../../../assets/sprites/quest-compass.png';
 import { playSfx } from '../lib/audio';
 import MuteToggle from './MuteToggle';
@@ -51,6 +51,20 @@ export default function Navbar({
   const [night, setNight] = useState(
     () => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'night',
   );
+  const [filterSearch, setFilterSearch] = useState(
+    () => (typeof window !== 'undefined' ? window.location.search : ''),
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const syncSearch = () => setFilterSearch(window.location.search);
+    window.addEventListener('campusquest:filters-change', syncSearch);
+    window.addEventListener('popstate', syncSearch);
+    return () => {
+      window.removeEventListener('campusquest:filters-change', syncSearch);
+      window.removeEventListener('popstate', syncSearch);
+    };
+  }, []);
 
   function toggleTheme() {
     const theme = night ? 'day' : 'night';
@@ -90,17 +104,21 @@ export default function Navbar({
         </a>
 
         <nav aria-label="Primary navigation" className="tab-bar">
-          {NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator').map((item) => (
-            <a
-              key={item.id}
-              href={item.path}
-              aria-current={activeTab === item.id ? 'page' : undefined}
-              onClick={(e) => follow(e, item.path)}
-            >
-              <PixelIcon name={item.id} />
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator').map((item) => {
+            const href =
+              item.id === 'map' || item.id === 'eats' ? `${item.path}${filterSearch}` : item.path;
+            return (
+              <a
+                key={item.id}
+                href={href}
+                aria-current={activeTab === item.id ? 'page' : undefined}
+                onClick={(e) => follow(e, item.path)}
+              >
+                <PixelIcon name={item.id} />
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div

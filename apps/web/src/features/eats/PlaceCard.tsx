@@ -1,3 +1,4 @@
+import { isOpenAt } from '@campusquest/shared';
 import type { ReactNode } from 'react';
 import hall from '../../../../../assets/sprites/admin-clocktower.png';
 import bench from '../../../../../assets/sprites/campus-bench.png';
@@ -40,8 +41,20 @@ const statusColors = {
   'Hours unlisted': 'text-muted',
 };
 
-export function PlaceBadges({ place }: { place: Place }) {
-  const status = getPlaceStatus(place);
+export function PlaceBadges({
+  place,
+  referenceTime,
+}: {
+  place: Place;
+  referenceTime?: Date | null;
+}) {
+  const status = referenceTime
+    ? place.hours.length > 0
+      ? isOpenAt(place.hours, referenceTime)
+        ? 'Open'
+        : 'Closed'
+      : 'Hours unlisted'
+    : getPlaceStatus(place);
   return (
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold sm:text-sm">
       <span className="place-category">{place.category}</span>
@@ -49,11 +62,22 @@ export function PlaceBadges({ place }: { place: Place }) {
         <span className="mr-1.5 inline-block size-2 bg-current align-middle" />
         {status}
       </span>
+      {typeof place.rating === 'number' && Number.isFinite(place.rating) && (
+        <span className="text-muted">★ {place.rating.toFixed(1)}</span>
+      )}
     </span>
   );
 }
 
-export default function PlaceCard({ place, onSelect }: { place: Place; onSelect: () => void }) {
+export default function PlaceCard({
+  place,
+  onSelect,
+  referenceTime,
+}: {
+  place: Place;
+  onSelect: () => void;
+  referenceTime?: Date | null;
+}) {
   return (
     <button
       type="button"
@@ -66,7 +90,7 @@ export default function PlaceCard({ place, onSelect }: { place: Place; onSelect:
         {artwork[place.slug] ?? <img src={sign} alt="" />}
       </span>
       <span className="min-w-0 flex-1">
-        <PlaceBadges place={place} />
+        <PlaceBadges place={place} referenceTime={referenceTime} />
         <span className="my-1.5 block text-base leading-tight font-bold text-pretty lg:text-xl">
           {place.name}
         </span>
