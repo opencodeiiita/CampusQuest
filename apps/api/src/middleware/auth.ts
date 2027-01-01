@@ -37,23 +37,23 @@ export function clearSession(reply: FastifyReply): void {
   });
 }
 
-export async function requireAuth(
+async function loadSession(
   request: FastifyRequest,
   reply: FastifyReply,
-): Promise<FastifyReply | void> {
+): Promise<string | undefined> {
   request.user = null;
 
   const cookie = request.cookies[SESSION_COOKIE];
 
   if (!cookie) {
-    return reply.code(401).send({ error: 'Authentication required' });
+    return 'Authentication required';
   }
 
   const session = request.unsignCookie(cookie);
 
   if (!session.valid || !session.value) {
     clearSession(reply);
-    return reply.code(401).send({ error: 'Invalid session' });
+    return 'Invalid session';
   }
 
   let profileId: string;
@@ -74,7 +74,7 @@ export async function requireAuth(
     profileId = payload.profileId;
   } catch {
     clearSession(reply);
-    return reply.code(401).send({ error: 'Invalid or expired session' });
+    return 'Invalid or expired session';
   }
 
   const user = await prisma.profile.findUnique({
@@ -83,10 +83,19 @@ export async function requireAuth(
 
   if (!user) {
     clearSession(reply);
-    return reply.code(401).send({ error: 'User not found' });
+    return 'User not found';
   }
 
   request.user = user;
+}
+
+export async function optionalAuth(request: FastifyRequest, reply: FastifyReply) {
+  await loadSession(request, reply);
+}
+
+export async function requireAuth(request: FastifyRequest, reply: FastifyReply) {
+  const error = await loadSession(request, reply);
+  if (error) return reply.code(401).send({ error });
 }
 
 export async function requireModerator(

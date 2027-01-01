@@ -1,5 +1,6 @@
 import type { PlaceHourInput } from '@campusquest/shared';
-import { useRef, type Ref } from 'react';
+import { useRef, useState, type Ref } from 'react';
+import ReviewSection from './ReviewSection';
 import canteen from '../../../../../assets/sprites/night-canteen.png';
 import cart from '../../../../../assets/sprites/jhalwa-juice-cart.png';
 import sign from '../../../../../assets/sprites/campus-signpost.png';
@@ -63,7 +64,9 @@ function PlaceHeader({ place }: { place: Place }) {
   );
 }
 
-function PlaceDetails({ place }: { place: Place }) {
+type DetailPlace = Place & { id?: string };
+
+function PlaceDetails({ place, open }: { place: DetailPlace; open: boolean }) {
   return (
     <>
       <div>
@@ -130,17 +133,19 @@ function PlaceDetails({ place }: { place: Place }) {
           </button>
         </div>
       </section>
+      {open && <ReviewSection placeId={place.id} />}
     </>
   );
 }
 
 interface SheetProps {
   ref?: Ref<HTMLDialogElement>;
-  place: Place | null;
+  place: DetailPlace | null;
 }
 
 export default function PlaceDetailSheet({ ref, place }: SheetProps) {
   const content = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
 
   return (
     <dialog
@@ -148,6 +153,7 @@ export default function PlaceDetailSheet({ ref, place }: SheetProps) {
       className="place-sheet fixed m-0 max-h-none max-w-none overflow-hidden border-pixel bg-card text-ink"
       aria-labelledby="place-title"
       onToggle={(event) => {
+        setOpen(event.currentTarget.open);
         if (event.currentTarget.open) content.current?.scrollTo(0, 0);
       }}
       onClick={(event) => {
@@ -167,7 +173,7 @@ export default function PlaceDetailSheet({ ref, place }: SheetProps) {
             className="place-info flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6"
             tabIndex={0}
           >
-            <PlaceDetails place={place} />
+            <PlaceDetails place={place} open={open} />
           </div>
           <footer className="place-actions grid grid-cols-2 gap-3 border-t-2 border-pixel bg-surface p-3 sm:p-4">
             <button type="button" disabled>

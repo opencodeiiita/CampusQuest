@@ -7,6 +7,7 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { prisma } from './lib/prisma.js';
 import helmet from '@fastify/helmet';
 import { placesRoutes } from './routes/places.js';
+import { reviewsRoutes } from './routes/reviews.js';
 
 export interface BuildAppOptions {
   logger?: boolean;
@@ -42,6 +43,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   await app.register(cors, {
     origin: origins,
+    methods: ['GET', 'HEAD', 'POST', 'DELETE'],
     credentials: true,
   });
   await app.register(helmet);
@@ -81,6 +83,10 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   await app.register(placesRoutes, {
     prefix: '/api/places',
+  });
+  await app.register(reviewsRoutes, {
+    prefix: '/api/places',
+    allowedOrigins: origins,
   });
 
   app.get('/health', async () => ({
