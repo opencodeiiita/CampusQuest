@@ -6,14 +6,8 @@ import sign from '../../../../../assets/sprites/campus-signpost.png';
 import cat from '../../../../../assets/sprites/campus-cat.png';
 import scroll from '../../../../../assets/sprites/quest-scroll.png';
 import PixelIcon from '../../components/PixelIcon';
-import {
-  days,
-  formatTime,
-  formatPriceRange,
-  sampleTimeLabel,
-  type Place,
-} from '../../lib/mockPlaces';
-import { PlaceBadges } from './PlaceCard';
+import { days, formatTime, formatPriceRange, type Place } from '../../lib/mockPlaces';
+import { PlaceBadges, PlaceTimeLabel } from './PlaceCard';
 
 function timeRange(row: PlaceHourInput | undefined) {
   if (!row) return 'Not listed';
@@ -94,7 +88,7 @@ function PlaceDetails({ place }: { place: Place }) {
           </svg>
           Hours
           <span className="ml-auto font-body text-xs font-medium text-muted">
-            {sampleTimeLabel}
+            <PlaceTimeLabel />
           </span>
         </h3>
         <OpeningHours hours={place.hours} />

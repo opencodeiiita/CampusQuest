@@ -134,11 +134,11 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
 
   const activeTab = resolveTab(pathname, role);
 
-  const navigate = (nextPath: `/${TabId}`) => {
+  const navigate = (nextPath: `/${TabId}`, search = '') => {
     setPathname(nextPath);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
       window.scrollTo(0, 0);
-      window.history.pushState(null, '', nextPath);
+      window.history.pushState(null, '', nextPath + search);
     }
   };
 

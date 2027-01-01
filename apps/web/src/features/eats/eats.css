@@ -36,11 +36,7 @@
   outline-offset: 2px;
 }
 
-.eats-filter:hover {
-  box-shadow: 2px 2px var(--pixel);
-}
-
-.eats-filter[aria-pressed='true'],
+.filter-bar .filter-clear:hover,
 .place-close {
   background: var(--sunlight);
   color: var(--on-sunlight);
@@ -231,5 +227,50 @@ html:has(.place-sheet[open]) {
     .place-sheet[open]::backdrop {
       opacity: 0;
     }
+  }
+}
+
+/* Shared FilterBar (used on both Eats and Map) */
+.filter-bar {
+  box-shadow: 4px 4px var(--shadow);
+}
+
+.filter-bar .eats-search {
+  flex: 1 1 5.5rem;
+}
+
+.filter-bar :is(button, input) {
+  scroll-margin-block: 7rem;
+}
+
+.filter-panel {
+  border-color: color-mix(in srgb, var(--muted) 38%, transparent);
+}
+
+.filter-bar .cq-chip {
+  justify-content: center;
+  min-width: 44px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.8rem;
+  gap: 0.35rem;
+}
+
+.filter-bar :is(.filter-toggle, .filter-clear) {
+  padding-inline: 0.45rem;
+  font-size: 0.58rem;
+  background: var(--surface);
+}
+
+.filter-badge {
+  background: var(--sunlight);
+  color: var(--on-sunlight);
+  border: 2px solid var(--on-sunlight);
+  font-size: 0.55rem;
+  line-height: 1;
+}
+
+@media (width >= 40rem) {
+  .filter-bar .filter-toggle {
+    display: none;
   }
 }

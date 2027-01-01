@@ -1,14 +1,9 @@
 import L, { type Marker as LeafletMarker } from 'leaflet';
 import { useEffect, useMemo, useRef } from 'react';
 import { Marker, Popup } from 'react-leaflet';
-import { formatPriceRange, getPlaceStatus, type Place } from '../../lib/mockPlaces';
+import { formatPriceRange, type Place } from '../../lib/mockPlaces';
+import { PlaceBadges } from '../eats/PlaceCard';
 import { buildCategoryMarkerHtml, getMarkerAriaLabel } from './mapHelpers';
-
-const statusColors = {
-  Open: 'text-open-green',
-  Closed: 'text-closed-red',
-  'Hours unlisted': 'text-muted',
-} as const;
 
 export interface CategoryMarkerProps {
   place: Place;
@@ -18,7 +13,6 @@ export interface CategoryMarkerProps {
 export default function CategoryMarker({ place, onSelectPlace }: CategoryMarkerProps) {
   const markerRef = useRef<LeafletMarker | null>(null);
   const ariaLabel = getMarkerAriaLabel(place);
-  const status = getPlaceStatus(place);
   const priceRange = formatPriceRange(place);
 
   // Memoize the divIcon so Leaflet doesn't rebuild the DOM icon on unrelated re-renders.
@@ -62,11 +56,7 @@ export default function CategoryMarker({ place, onSelectPlace }: CategoryMarkerP
       >
         <div className="campus-popup-body" data-place-category={place.category}>
           <div className="campus-popup-meta">
-            <span className="place-category">{place.category}</span>
-            <span className={`font-bold ${statusColors[status]}`}>
-              <span className="mr-1 inline-block size-2 bg-current align-middle" />
-              {status}
-            </span>
+            <PlaceBadges place={place} />
           </div>
           <p className="campus-popup-name">{place.name}</p>
           <p className="campus-popup-price">{priceRange}</p>

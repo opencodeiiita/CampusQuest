@@ -315,6 +315,7 @@ export function TimePicker({
     setMinute(minutes);
     onChange(preset);
     setPanelOpen(false);
+    toggleRef.current?.focus();
   }
 
   const hasContent = hourDraft.length > 0 || minuteDraft.length > 0 || value.length > 0;

@@ -1,14 +1,17 @@
 import type { Map as LeafletMap } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { MapContainer, TileLayer } from 'react-leaflet';
 import compass from '../../../../../assets/sprites/explorer-compass.png';
 import CampusBanner from '../../components/CampusBanner';
 import RetroCard from '../../components/RetroCard';
+import EmptyStateCard from '../../components/ui/EmptyStateCard';
 import { playSfx } from '../../lib/audio';
 import { mockPlaces, type Place } from '../../lib/mockPlaces';
+import FilterBar from '../eats/FilterBar';
 import PlaceDetailSheet from '../eats/PlaceDetailSheet';
+import { FilterTimeContext, usePlaceFilters } from '../eats/usePlaceFilters';
 import '../eats/eats.css';
 import CategoryMarker from './CategoryMarker';
 import {
@@ -23,6 +26,8 @@ import {
 } from './mapHelpers';
 import './map.css';
 
+const PlaceMarker = memo(CategoryMarker);
+
 export interface MapPageProps {
   onFindFood?: () => void;
 }
@@ -33,13 +38,16 @@ export default function MapPage(_props: MapPageProps) {
   const mapRef = useRef<LeafletMap | null>(null);
   const sheet = useRef<HTMLDialogElement>(null);
 
-  const places = useMemo(() => getMappablePlaces(mockPlaces), []);
+  const mappablePlaces = useMemo(() => getMappablePlaces(mockPlaces), []);
+  const { filteredPlaces, controls, filterTime } = usePlaceFilters(mappablePlaces);
 
-  function showPlace(place: Place) {
+  const empty = filteredPlaces.length === 0;
+
+  const showPlace = useCallback((place: Place) => {
     // Match EatsPage: commit the selected place so the native dialog has its title before focus.
     flushSync(() => setSelected(place));
     sheet.current?.showModal();
-  }
+  }, []);
 
   function handleQuickJump(target: MapViewTarget) {
     playSfx('click');
@@ -65,46 +73,80 @@ export default function MapPage(_props: MapPageProps) {
         Explore IIIT Allahabad and Jhalwa spots. Click any pin for prices, hours and details.
       </CampusBanner>
 
-      <div
-        role="group"
-        aria-labelledby="map-controls-label"
-        className="mb-4 flex flex-wrap items-center gap-2"
-      >
-        <span id="map-controls-label" className="sr-only">
-          Map quick navigation
-        </span>
-        {QUICK_JUMP_TARGETS.map((target) => (
-          <button
-            key={target.id}
-            type="button"
-            aria-pressed={activeJump === target.id}
-            onClick={() => handleQuickJump(target)}
-            className="map-pill font-pixel"
-          >
-            {target.label}
-          </button>
-        ))}
+      <FilterBar {...controls} className="mb-4" />
+
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div
+          role="group"
+          aria-labelledby="map-controls-label"
+          className="flex flex-wrap items-center gap-2"
+        >
+          <span id="map-controls-label" className="sr-only">
+            Map quick navigation
+          </span>
+          {QUICK_JUMP_TARGETS.map((target) => (
+            <button
+              key={target.id}
+              type="button"
+              disabled={empty}
+              aria-pressed={activeJump === target.id}
+              onClick={() => handleQuickJump(target)}
+              className="map-pill font-pixel"
+            >
+              {target.label}
+            </button>
+          ))}
+        </div>
+        <p role="status" className="min-w-0 flex-1 text-right text-sm font-bold text-muted">
+          {filterTime && (
+            <span className="sr-only text-xs text-balance sm:not-sr-only sm:block">
+              Open {filterTime.label}{' '}
+            </span>
+          )}
+          {filteredPlaces.length} {filteredPlaces.length === 1 ? 'pin' : 'pins'}
+        </p>
       </div>
 
-      <RetroCard className="map-frame p-0">
-        <div className="campus-map">
-          <MapContainer
-            ref={mapRef}
-            center={[CAMPUS_VIEW.lat, CAMPUS_VIEW.lng]}
-            zoom={CAMPUS_VIEW.zoom}
-            minZoom={MAP_MIN_ZOOM}
-            maxZoom={MAP_MAX_ZOOM}
-            scrollWheelZoom
+      {/* Keep Leaflet mounted and sized so clearing filters preserves zoom and position. */}
+      <FilterTimeContext value={filterTime}>
+        <div className="grid grid-cols-1">
+          {empty && (
+            <EmptyStateCard
+              view="map"
+              description="No places match these filters. Try another time or clear filters to see all pins."
+              className="col-start-1 row-start-1 self-start"
+              actionLabel="Clear search and filters"
+              onAction={controls.clearFilters}
+            />
+          )}
+          <RetroCard
+            inert={empty}
+            className={`map-frame col-start-1 row-start-1 p-0 ${empty ? 'invisible' : ''}`}
           >
-            <TileLayer url={OSM_TILE_URL} attribution={OSM_ATTRIBUTION} maxZoom={MAP_MAX_ZOOM} />
-            {places.map((place) => (
-              <CategoryMarker key={place.slug} place={place} onSelectPlace={showPlace} />
-            ))}
-          </MapContainer>
+            <div className="campus-map">
+              <MapContainer
+                ref={mapRef}
+                center={[CAMPUS_VIEW.lat, CAMPUS_VIEW.lng]}
+                zoom={CAMPUS_VIEW.zoom}
+                minZoom={MAP_MIN_ZOOM}
+                maxZoom={MAP_MAX_ZOOM}
+                scrollWheelZoom
+              >
+                <TileLayer
+                  url={OSM_TILE_URL}
+                  attribution={OSM_ATTRIBUTION}
+                  maxZoom={MAP_MAX_ZOOM}
+                />
+                {filteredPlaces.map((place) => (
+                  <PlaceMarker key={place.slug} place={place} onSelectPlace={showPlace} />
+                ))}
+              </MapContainer>
+            </div>
+          </RetroCard>
         </div>
-      </RetroCard>
 
-      <PlaceDetailSheet ref={sheet} place={selected} />
+        <PlaceDetailSheet ref={sheet} place={selected} />
+      </FilterTimeContext>
     </section>
   );
 }

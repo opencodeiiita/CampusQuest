@@ -1,7 +1,10 @@
-import type { CreatePlaceInput, PlaceItemInput } from '@campusquest/shared';
+import { placeItemSchema, type CreatePlaceInput, type PlaceItemInput } from '@campusquest/shared';
 
 export interface Place extends Required<CreatePlaceInput> {
   slug: string;
+  // Illustrative metadata for local filtering. Some places have no reviews or tags.
+  averageRating?: number | null;
+  tags?: readonly string[];
   items: (PlaceItemInput & { id: string })[];
 }
 
@@ -9,6 +12,8 @@ export interface Place extends Required<CreatePlaceInput> {
 export const mockPlaces: Place[] = [
   {
     slug: 'bh1-nescafe-night-canteen',
+    averageRating: 4.5,
+    tags: ['late-night', 'maggi', 'hostel'],
     name: 'BH-1 Nescafe & Night Canteen',
     description: 'Go-to late-night hostel canteen for hot Maggi, cold coffee, and post-lab snacks.',
     category: 'food',
@@ -56,6 +61,8 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'jhalwa-chauraha-chai-corner',
+    averageRating: 4.1,
+    tags: ['chai', 'budget', 'street-food'],
     name: 'Jhalwa Chauraha Chai & Samosa Corner',
     description:
       'Classic roadside tea stall outside the main gate for evening chai and hot samosas.',
@@ -91,6 +98,8 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'saraswati-gate-medical-store',
+    averageRating: 3.4,
+    tags: ['pharmacy', 'urgent'],
     name: 'Saraswati Gate Medical & Essentials',
     description: 'Late-evening pharmacy and daily essentials shop near the campus gate.',
     category: 'essentials',
@@ -149,6 +158,8 @@ export const mockPlaces: Place[] = [
   },
   {
     slug: 'iiita-central-library-night-room',
+    averageRating: 4.8,
+    tags: ['quiet', 'ac', 'exams'],
     name: 'IIITA Central Library (Night Reading Room)',
     description:
       'Quiet air-conditioned study hall with power outlets open past midnight during exams.',
@@ -199,27 +210,30 @@ export const mockPlaces: Place[] = [
   },
 ];
 
-const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
+export const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
+// Keep the displayed range and the budget filter on the same whole-rupee schema.
+export function isPrice(value: unknown): value is number {
+  return placeItemSchema.shape.priceInr.safeParse(value).success;
+}
+
+export function getPlacePrices(place: Partial<Pick<Place, 'items' | 'avgCostForTwo'>>) {
+  const prices = (Array.isArray(place?.items) ? place.items : [])
+    .filter((item) => item?.isAvailable !== false)
+    .map((item) => item?.priceInr)
+    .filter(isPrice);
+
+  if (prices.length) return { low: Math.min(...prices), high: Math.max(...prices), forTwo: false };
+  const cost = place?.avgCostForTwo;
+  return isPrice(cost) ? { low: cost, high: cost, forTwo: true } : null;
+}
 
 export function formatPriceRange(place: Place): string {
-  const validPrices = (Array.isArray(place?.items) ? place.items : [])
-    .map((item) => item?.priceInr)
-    .filter(
-      (price): price is number => typeof price === 'number' && Number.isFinite(price) && price >= 0,
-    );
-
-  if (!validPrices.length) {
-    const avg = place?.avgCostForTwo;
-    if (avg === 0) return 'Free';
-    if (typeof avg === 'number' && Number.isFinite(avg) && avg > 0) {
-      return `₹${avg} for two`;
-    }
-    return 'Price unlisted';
-  }
-
-  const low = Math.min(...validPrices);
-  const high = Math.max(...validPrices);
-  if (low === 0 && high === 0) return 'Free';
+  const range = getPlacePrices(place);
+  if (!range) return 'Price unlisted';
+  const { low, high, forTwo } = range;
+  if (high === 0) return 'Free';
+  if (forTwo) return `₹${low} for two`;
   return low === high ? `₹${low}` : `₹${low}–₹${high}`;
 }
 

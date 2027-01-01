@@ -1,6 +1,7 @@
 import DevAuthSwitcher from './DevAuthSwitcher';
 import { useState, type MouseEvent } from 'react';
 import compass from '../../../../assets/sprites/quest-compass.png';
+import { usePlaceFilterSearch } from '../features/eats/usePlaceFilters';
 import { playSfx } from '../lib/audio';
 import MuteToggle from './MuteToggle';
 import PixelIcon from './PixelIcon';
@@ -28,7 +29,7 @@ interface NavbarProps {
   appName: string;
   activeTab: TabId;
   role: UserRole;
-  onNavigate: (path: `/${TabId}`) => void;
+  onNavigate: (path: `/${TabId}`, search?: string) => void;
   onRoleChange: (role: UserRole) => void;
   devAuth?: boolean;
   busy?: boolean;
@@ -47,6 +48,8 @@ export default function Navbar({
   signedIn = false,
   onLogout,
 }: NavbarProps) {
+  const search = usePlaceFilterSearch();
+  const placeSearch = activeTab === 'eats' || activeTab === 'map' ? search : '';
   const [title, edition] = appName.split(': ');
   const [night, setNight] = useState(
     () => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'night',
@@ -68,7 +71,8 @@ export default function Navbar({
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     playSfx('click');
-    onNavigate(path);
+    if (event.currentTarget.search) onNavigate(path, event.currentTarget.search);
+    else onNavigate(path);
   }
 
   return (
@@ -93,7 +97,7 @@ export default function Navbar({
           {NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator').map((item) => (
             <a
               key={item.id}
-              href={item.path}
+              href={item.id === 'eats' || item.id === 'map' ? item.path + placeSearch : item.path}
               aria-current={activeTab === item.id ? 'page' : undefined}
               onClick={(e) => follow(e, item.path)}
             >

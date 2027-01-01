@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import hall from '../../../../../assets/sprites/admin-clocktower.png';
 import bench from '../../../../../assets/sprites/campus-bench.png';
 import chai from '../../../../../assets/sprites/kulhad-chai.png';
@@ -6,7 +6,13 @@ import book from '../../../../../assets/sprites/library-book.png';
 import maggi from '../../../../../assets/sprites/maggi-bowl.png';
 import sign from '../../../../../assets/sprites/campus-signpost.png';
 import PixelIcon from '../../components/PixelIcon';
-import { formatPriceRange, getPlaceStatus, type Place } from '../../lib/mockPlaces';
+import {
+  formatPriceRange,
+  getPlaceStatus,
+  sampleTimeLabel,
+  type Place,
+} from '../../lib/mockPlaces';
+import { FilterTimeContext, getPlaceRating, statusAt } from './usePlaceFilters';
 
 const artwork: Record<string, ReactNode> = {
   'bh1-nescafe-night-canteen': <img src={maggi} alt="" />,
@@ -40,15 +46,38 @@ const statusColors = {
   'Hours unlisted': 'text-muted',
 };
 
+export function PlaceTimeLabel() {
+  const time = useContext(FilterTimeContext);
+  if (!time) return sampleTimeLabel;
+  return (
+    time.at.toLocaleString('en-US', {
+      timeZone: 'Asia/Kolkata',
+      weekday: 'short',
+      hour: 'numeric',
+      minute: '2-digit',
+    }) + ' IST'
+  );
+}
+
 export function PlaceBadges({ place }: { place: Place }) {
-  const status = getPlaceStatus(place);
+  const filterTime = useContext(FilterTimeContext);
+  const rating = getPlaceRating(place);
+  const status = filterTime ? statusAt(place, filterTime) : getPlaceStatus(place);
   return (
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold sm:text-sm">
       <span className="place-category">{place.category}</span>
       <span className={statusColors[status]}>
         <span className="mr-1.5 inline-block size-2 bg-current align-middle" />
         {status}
+        {filterTime && ` ${filterTime.label}`}
       </span>
+      {rating !== null && (
+        <span title="Sample rating">
+          <span aria-hidden="true">★ </span>
+          {rating}
+          <span className="sr-only"> out of 5 (sample)</span>
+        </span>
+      )}
     </span>
   );
 }
