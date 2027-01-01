@@ -1,18 +1,13 @@
 import type { PlaceHourInput } from '@campusquest/shared';
-import { useRef, type Ref } from 'react';
+import { useContext, useRef, type Ref } from 'react';
 import canteen from '../../../../../assets/sprites/night-canteen.png';
 import cart from '../../../../../assets/sprites/jhalwa-juice-cart.png';
 import sign from '../../../../../assets/sprites/campus-signpost.png';
 import cat from '../../../../../assets/sprites/campus-cat.png';
 import scroll from '../../../../../assets/sprites/quest-scroll.png';
 import PixelIcon from '../../components/PixelIcon';
-import {
-  days,
-  formatTime,
-  formatPriceRange,
-  sampleTimeLabel,
-  type Place,
-} from '../../lib/mockPlaces';
+import { days, formatTime, formatPriceRange, type Place } from '../../lib/mockPlaces';
+import { PlaceTimeContext, timeLabel } from './usePlaceFilters';
 import { PlaceBadges } from './PlaceCard';
 
 function timeRange(row: PlaceHourInput | undefined) {
@@ -64,6 +59,7 @@ function PlaceHeader({ place }: { place: Place }) {
 }
 
 function PlaceDetails({ place }: { place: Place }) {
+  const at = useContext(PlaceTimeContext);
   return (
     <>
       <div>
@@ -93,9 +89,7 @@ function PlaceDetails({ place }: { place: Place }) {
             <path d="M4 0h8v2h2v2h2v8h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2zM4 4H2v8h2v2h8v-2h2V4h-2V2H4zM7 4h2v4h3v2H7z" />
           </svg>
           Hours
-          <span className="ml-auto font-body text-xs font-medium text-muted">
-            {sampleTimeLabel}
-          </span>
+          <span className="ml-auto font-body text-xs font-medium text-muted">{timeLabel(at)}</span>
         </h3>
         <OpeningHours hours={place.hours} />
       </section>
