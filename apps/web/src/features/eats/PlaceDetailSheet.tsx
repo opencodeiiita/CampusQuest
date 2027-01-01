@@ -1,5 +1,5 @@
 import type { PlaceHourInput } from '@campusquest/shared';
-import { useRef, type Ref } from 'react';
+import { useContext, useRef, type Ref } from 'react';
 import canteen from '../../../../../assets/sprites/night-canteen.png';
 import cart from '../../../../../assets/sprites/jhalwa-juice-cart.png';
 import sign from '../../../../../assets/sprites/campus-signpost.png';
@@ -14,6 +14,7 @@ import {
   type Place,
 } from '../../lib/mockPlaces';
 import { PlaceBadges } from './PlaceCard';
+import { FilterTime } from './usePlaceFilters';
 
 function timeRange(row: PlaceHourInput | undefined) {
   if (!row) return 'Not listed';
@@ -64,6 +65,13 @@ function PlaceHeader({ place }: { place: Place }) {
 }
 
 function PlaceDetails({ place }: { place: Place }) {
+  const filterTime = useContext(FilterTime);
+  const hoursLabel = filterTime
+    ? filterTime === 'now'
+      ? 'Now · IST'
+      : `${formatTime(filterTime)} IST`
+    : sampleTimeLabel;
+
   return (
     <>
       <div>
@@ -94,7 +102,7 @@ function PlaceDetails({ place }: { place: Place }) {
           </svg>
           Hours
           <span className="ml-auto font-body text-xs font-medium text-muted">
-            {sampleTimeLabel}
+            {hoursLabel}
           </span>
         </h3>
         <OpeningHours hours={place.hours} />

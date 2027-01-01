@@ -138,7 +138,14 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     setPathname(nextPath);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
       window.scrollTo(0, 0);
-      window.history.pushState(null, '', nextPath);
+      const switchingFilterTabs =
+        (activeTab === 'map' && nextPath === '/eats') ||
+        (activeTab === 'eats' && nextPath === '/map');
+      window.history.pushState(
+        null,
+        '',
+        nextPath + (switchingFilterTabs ? window.location.search : ''),
+      );
     }
   };
 
