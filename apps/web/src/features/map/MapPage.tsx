@@ -1,13 +1,16 @@
 import type { Map as LeafletMap } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { MapContainer, TileLayer } from 'react-leaflet';
 import compass from '../../../../../assets/sprites/explorer-compass.png';
 import CampusBanner from '../../components/CampusBanner';
 import RetroCard from '../../components/RetroCard';
+import EmptyStateCard from '../../components/ui/EmptyStateCard';
 import { playSfx } from '../../lib/audio';
 import { mockPlaces, type Place } from '../../lib/mockPlaces';
+import FilterBar from '../eats/FilterBar';
+import { PlaceTimeContext, usePlaceFilters } from '../eats/usePlaceFilters';
 import PlaceDetailSheet from '../eats/PlaceDetailSheet';
 import '../eats/eats.css';
 import CategoryMarker from './CategoryMarker';
@@ -23,23 +26,50 @@ import {
 } from './mapHelpers';
 import './map.css';
 
+const mappablePlaces = getMappablePlaces(mockPlaces);
+
 export interface MapPageProps {
   onFindFood?: () => void;
 }
 
 export default function MapPage(_props: MapPageProps) {
   const [selected, setSelected] = useState<Place | null>(null);
-  const [activeJump, setActiveJump] = useState<MapViewTarget['id']>(CAMPUS_VIEW.id);
-  const mapRef = useRef<LeafletMap | null>(null);
   const sheet = useRef<HTMLDialogElement>(null);
 
-  const places = useMemo(() => getMappablePlaces(mockPlaces), []);
+  const bar = usePlaceFilters(mappablePlaces);
+  const { results } = bar;
 
   function showPlace(place: Place) {
     // Match EatsPage: commit the selected place so the native dialog has its title before focus.
     flushSync(() => setSelected(place));
     sheet.current?.showModal();
   }
+
+  return (
+    <section aria-label="Interactive Campus Map">
+      <CampusBanner icon={compass} title="Interactive Campus Map">
+        Explore IIIT Allahabad and Jhalwa spots. Click any pin for prices, hours and details.
+      </CampusBanner>
+
+      <FilterBar {...bar} />
+      <PlaceTimeContext value={bar.at}>
+        {results.length === 0 ? (
+          <div role="status">
+            <EmptyStateCard view="map" className="mt-4" onAction={bar.clear} />
+          </div>
+        ) : (
+          <PlaceMap places={results} onSelect={showPlace} />
+        )}
+
+        <PlaceDetailSheet ref={sheet} place={selected} />
+      </PlaceTimeContext>
+    </section>
+  );
+}
+
+function PlaceMap({ places, onSelect }: { places: Place[]; onSelect: (place: Place) => void }) {
+  const [activeJump, setActiveJump] = useState<MapViewTarget['id']>(CAMPUS_VIEW.id);
+  const mapRef = useRef<LeafletMap | null>(null);
 
   function handleQuickJump(target: MapViewTarget) {
     playSfx('click');
@@ -60,15 +90,11 @@ export default function MapPage(_props: MapPageProps) {
   }
 
   return (
-    <section aria-labelledby="map-controls-label">
-      <CampusBanner icon={compass} title="Interactive Campus Map">
-        Explore IIIT Allahabad and Jhalwa spots. Click any pin for prices, hours and details.
-      </CampusBanner>
-
+    <>
       <div
         role="group"
         aria-labelledby="map-controls-label"
-        className="mb-4 flex flex-wrap items-center gap-2"
+        className="my-4 flex flex-wrap items-center gap-2"
       >
         <span id="map-controls-label" className="sr-only">
           Map quick navigation
@@ -84,6 +110,9 @@ export default function MapPage(_props: MapPageProps) {
             {target.label}
           </button>
         ))}
+        <p role="status" className="ml-auto text-sm font-bold">
+          {places.length} {places.length === 1 ? 'pin' : 'pins'}
+        </p>
       </div>
 
       <RetroCard className="map-frame p-0">
@@ -98,13 +127,11 @@ export default function MapPage(_props: MapPageProps) {
           >
             <TileLayer url={OSM_TILE_URL} attribution={OSM_ATTRIBUTION} maxZoom={MAP_MAX_ZOOM} />
             {places.map((place) => (
-              <CategoryMarker key={place.slug} place={place} onSelectPlace={showPlace} />
+              <CategoryMarker key={place.slug} place={place} onSelectPlace={onSelect} />
             ))}
           </MapContainer>
         </div>
       </RetroCard>
-
-      <PlaceDetailSheet ref={sheet} place={selected} />
-    </section>
+    </>
   );
 }

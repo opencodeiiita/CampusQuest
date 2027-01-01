@@ -12,6 +12,7 @@ import { APP_NAME } from '@campusquest/shared';
 import { useEffect, useState } from 'react';
 import Navbar, { type TabId, type UserRole } from './components/Navbar';
 import AdminPage from './features/admin/AdminPage';
+import { parseFilters, serializeFilters } from './features/eats/usePlaceFilters';
 import EatsPage from './features/eats/EatsPage';
 import ExplorePage from './features/explore/ExplorePage';
 import MapPage from './features/map/MapPage';
@@ -138,7 +139,11 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     setPathname(nextPath);
     if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
       window.scrollTo(0, 0);
-      window.history.pushState(null, '', nextPath);
+      const switchingViews =
+        (activeTab === 'eats' && nextPath === '/map') ||
+        (activeTab === 'map' && nextPath === '/eats');
+      const query = switchingViews ? serializeFilters(parseFilters(window.location.search)) : '';
+      window.history.pushState(null, '', nextPath + query);
     }
   };
 

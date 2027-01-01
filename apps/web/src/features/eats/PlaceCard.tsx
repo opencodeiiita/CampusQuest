@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { isOpenAt } from '@campusquest/shared';
+import { useContext, type ReactNode } from 'react';
 import hall from '../../../../../assets/sprites/admin-clocktower.png';
 import bench from '../../../../../assets/sprites/campus-bench.png';
 import chai from '../../../../../assets/sprites/kulhad-chai.png';
@@ -7,6 +8,7 @@ import maggi from '../../../../../assets/sprites/maggi-bowl.png';
 import sign from '../../../../../assets/sprites/campus-signpost.png';
 import PixelIcon from '../../components/PixelIcon';
 import { formatPriceRange, getPlaceStatus, type Place } from '../../lib/mockPlaces';
+import { PlaceTimeContext } from './usePlaceFilters';
 
 const artwork: Record<string, ReactNode> = {
   'bh1-nescafe-night-canteen': <img src={maggi} alt="" />,
@@ -41,10 +43,16 @@ const statusColors = {
 };
 
 export function PlaceBadges({ place }: { place: Place }) {
-  const status = getPlaceStatus(place);
+  const at = useContext(PlaceTimeContext);
+  const status = at ? (isOpenAt(place.hours, at) ? 'Open' : 'Closed') : getPlaceStatus(place);
   return (
     <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold sm:text-sm">
       <span className="place-category">{place.category}</span>
+      {place.averageRating != null && (
+        <span className="text-gold-xp" title="Sample rating">
+          ★ {place.averageRating}
+        </span>
+      )}
       <span className={statusColors[status]}>
         <span className="mr-1.5 inline-block size-2 bg-current align-middle" />
         {status}
